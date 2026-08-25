@@ -52,7 +52,7 @@ async function uploadApiExcluding(client, localApiPath, remoteApiPath) {
 }
 
 async function deploy() {
-  const client = new ftp.Client(10000);
+  const client = new ftp.Client(60000);
   client.ftp.verbose = true;
 
   try {
