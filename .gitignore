@@ -41,3 +41,7 @@ api.zip
 *.sql
 *.env
 *.env.local
+
+# Build output (deployed via GitHub Actions artifact + rsync, never committed)
+dist/
+/assets/
