@@ -16,7 +16,6 @@ api/config.php
 # Agent & Dev Tooling (Excluded from Production Server)
 .agents/
 .claude/
-.github/
 docs/
 scratch/
 server/
