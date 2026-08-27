@@ -4,7 +4,6 @@ import { useNavigate } from "react-router-dom";
 import { X, ArrowUpRight, ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { useSiteData } from "../hooks/useSiteData";
-import { API_BASE } from "../lib/api";
 
 interface SolutionsDrawerProps {
   isOpen: boolean;
@@ -67,20 +66,11 @@ export default function SolutionsDrawer({
   const { siteData } = useSiteData();
   const [activeTab, setActiveTab] = useState<TabType>("services");
   const [mounted, setMounted] = useState(false);
-  const [pageCategories, setPageCategories] = useState<any[]>([]);
   const navigate = useNavigate();
 
   useEffect(() => {
     setMounted(true);
   }, []);
-
-  useEffect(() => {
-    if (!isOpen || pageCategories.length > 0) return;
-    fetch(`${API_BASE}/categories`)
-      .then((res) => (res.ok ? res.json() : []))
-      .then((data) => setPageCategories(Array.isArray(data) ? data : []))
-      .catch(() => setPageCategories([]));
-  }, [isOpen]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -364,35 +354,45 @@ export default function SolutionsDrawer({
 
                 {activeTab === "industries" && (
                   <div className="flex flex-col gap-6">
-                    {(() => {
-                      const visibleCategories = pageCategories
-                        .map((cat: any) => ({
-                          ...cat,
-                          publishedPages: (cat.pages || []).filter((p: any) => p.status === "published")
-                        }))
-                        .filter((cat: any) => cat.publishedPages.length > 0);
-
-                      if (visibleCategories.length === 0) {
-                        return (
-                          <p className="text-sm text-secondary-text/80 font-sans py-4">
-                            Industry pages coming soon.
-                          </p>
-                        );
+                    {((Array.isArray(siteData?.industries) && siteData.industries.length > 0) ? siteData.industries : [
+                      {
+                        title: "Industrial, Mobility & Infrastructure",
+                        subheading: "Manufacturing, Construction, Automotive",
+                        tags: ["Manufacturing", "Real Estate & Construction", "Mobility & Automotive", "Travel & Hospitality"]
+                      },
+                      {
+                        title: "Digital, Consumer & Media",
+                        subheading: "eCommerce, SaaS, Telecom",
+                        tags: ["Ecommerce & Retail", "B2B SaaS", "Telecommunications", "Media & Entertainment"]
+                      },
+                      {
+                        title: "Regulated & Public Services",
+                        subheading: "Finance, Healthcare, Government",
+                        tags: ["Banking & Finance", "Government & Public Sector", "Healthcare & Wellness"]
                       }
+                    ]).map((ind: any, iIdx: number) => {
+                      const rawTags = ind.tags || [];
+                      const tagsList = Array.isArray(rawTags)
+                        ? rawTags
+                        : (typeof rawTags === "string" ? rawTags.split(",").map((s: string) => s.trim()).filter(Boolean) : []);
+                      const title = ind.title || ind.name || `Industry Domain ${iIdx + 1}`;
 
-                      return visibleCategories.map((cat: any, iIdx: number) => (
+                      // Only show sub-links if non-empty
+                      const visibleTags = tagsList.filter((tag: string) => Boolean(tag && tag.trim() !== ""));
+
+                      return (
                         <div
-                          key={cat.id}
+                          key={title + iIdx}
                           className="border border-border/80 rounded-2xl p-6 bg-surface/30 backdrop-blur-sm relative overflow-hidden transition-all hover:border-primary/40"
                         >
                           <div className="flex items-start justify-between mb-3">
                             <div>
                               <h3 className="text-lg sm:text-xl font-headline font-normal text-foreground leading-snug">
-                                {cat.name}
+                                {title}
                               </h3>
-                              {cat.subheading && (
+                              {ind.subheading && (
                                 <p className="text-xs font-sans text-secondary-text/80 mt-1">
-                                  {cat.subheading}
+                                  {ind.subheading}
                                 </p>
                               )}
                             </div>
@@ -401,21 +401,26 @@ export default function SolutionsDrawer({
                             {iIdx % 3 === 2 && <BoxTrianglesGraphic className="w-12 h-12 text-foreground/80 shrink-0" />}
                           </div>
 
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 mt-2">
-                            {cat.publishedPages.map((page: any) => (
-                              <button
-                                key={page.id}
-                                onClick={() => handleLinkClick(page.slug)}
-                                className="text-left text-xs sm:text-sm font-sans text-secondary-text hover:text-foreground transition-colors py-1 cursor-pointer flex items-center gap-2 group"
-                              >
-                                <span className="w-1.5 h-1.5 rounded-full bg-secondary-text/40 group-hover:bg-primary transition-all shrink-0" />
-                                <span>{page.title}</span>
-                              </button>
-                            ))}
-                          </div>
+                          {visibleTags.length > 0 && (
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 mt-2">
+                              {visibleTags.map((tag: string) => {
+                                const slug = tag.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+                                return (
+                                  <button
+                                    key={tag}
+                                    onClick={() => handleLinkClick(ind.link || slug)}
+                                    className="text-left text-xs sm:text-sm font-sans text-secondary-text hover:text-foreground transition-colors py-1 cursor-pointer flex items-center gap-2 group"
+                                  >
+                                    <span className="w-1.5 h-1.5 rounded-full bg-secondary-text/40 group-hover:bg-primary transition-all shrink-0" />
+                                    <span>{tag}</span>
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          )}
                         </div>
-                      ));
-                    })()}
+                      );
+                    })}
                   </div>
                 )}
 
