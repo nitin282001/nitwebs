@@ -196,6 +196,14 @@ export default function AdminDashboard() {
   const [showNewPageModal, setShowNewPageModal] = useState(false);
   const [newPageTitle, setNewPageTitle] = useState("");
   const [newPageSlug, setNewPageSlug] = useState("");
+  const [newPageCategoryId, setNewPageCategoryId] = useState("");
+
+  // Page Categories (Industries menu) states
+  const [pageCategories, setPageCategories] = useState<any[]>([]);
+  const [showNewCategoryInput, setShowNewCategoryInput] = useState(false);
+  const [newCategoryName, setNewCategoryName] = useState("");
+  const [editingCategoryId, setEditingCategoryId] = useState<number | null>(null);
+  const [editingCategoryName, setEditingCategoryName] = useState("");
 
   // Careers States
   const [adminJobs, setAdminJobs] = useState<any[]>([]);
@@ -250,6 +258,7 @@ export default function AdminDashboard() {
       fetchNav();
       fetchFooter();
       fetchPages();
+      fetchCategories();
       fetchAdminJobs();
       fetchAdminApps();
       fetchGalleryPhotos();
@@ -361,6 +370,7 @@ export default function AdminDashboard() {
       fetchNav();
       fetchFooter();
       fetchPages();
+      fetchCategories();
       fetchAdminJobs();
       fetchAdminApps();
       fetchGalleryPhotos();
@@ -578,6 +588,7 @@ export default function AdminDashboard() {
           title: newPageTitle,
           slug: newPageSlug,
           status: "draft",
+          categoryId: newPageCategoryId || null,
           sections: [
             { type: "hero", badge: "NEW PAGE", title: newPageTitle, desc: "This is a new dynamic page custom-built using the Nitwebs CMS builder." }
           ]
@@ -589,7 +600,87 @@ export default function AdminDashboard() {
       }
       setNewPageTitle("");
       setNewPageSlug("");
+      setNewPageCategoryId("");
       setShowNewPageModal(false);
+      fetchPages();
+    } catch (err: any) {
+      alert(err.message);
+    }
+  };
+
+  const fetchCategories = async () => {
+    try {
+      const res = await fetch(`${API_BASE}/categories`);
+      if (!res.ok) throw new Error("Failed to load categories.");
+      const data = await res.json();
+      setPageCategories(data);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  const handleCreateCategory = async (name: string): Promise<any | null> => {
+    const trimmed = name.trim();
+    if (!trimmed) return null;
+    const token = localStorage.getItem("adminToken");
+    try {
+      const res = await fetch(`${API_BASE}/categories`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify({ name: trimmed })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.message || "Failed to create category");
+      }
+      setPageCategories((prev) => [...prev, data]);
+      return data;
+    } catch (err: any) {
+      alert(err.message);
+      return null;
+    }
+  };
+
+  const handleRenameCategory = async (id: number, name: string) => {
+    const trimmed = name.trim();
+    if (!trimmed) return;
+    const token = localStorage.getItem("adminToken");
+    try {
+      const res = await fetch(`${API_BASE}/categories?id=${id}`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify({ id, name: trimmed })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.message || "Failed to rename category");
+      }
+      fetchCategories();
+      fetchPages();
+    } catch (err: any) {
+      alert(err.message);
+    } finally {
+      setEditingCategoryId(null);
+      setEditingCategoryName("");
+    }
+  };
+
+  const handleDeleteCategory = async (id: number, name: string) => {
+    if (!confirm(`Delete category "${name}"? Pages assigned to it will become uncategorized (not deleted).`)) return;
+    const token = localStorage.getItem("adminToken");
+    try {
+      const res = await fetch(`${API_BASE}/categories?id=${id}`, {
+        method: "DELETE",
+        headers: { "Authorization": `Bearer ${token}` }
+      });
+      if (!res.ok) throw new Error("Failed to delete category");
+      setPageCategories((prev) => prev.filter((c) => c.id !== id));
       fetchPages();
     } catch (err: any) {
       alert(err.message);
@@ -3528,6 +3619,51 @@ export default function AdminDashboard() {
                     </button>
                   </div>
 
+                  {/* Categories (Industries menu) housekeeping */}
+                  <div className="flex flex-wrap items-center gap-2 p-3 border border-border rounded-xl bg-neutral-50/50">
+                    <span className="text-[10px] font-bold text-neutral-500 uppercase tracking-widest mr-1">Categories:</span>
+                    {pageCategories.length === 0 && (
+                      <span className="text-xs text-neutral-400">None yet — create one from the "Create Page" dialog.</span>
+                    )}
+                    {pageCategories.map((cat) => (
+                      <div
+                        key={cat.id}
+                        className="inline-flex items-center gap-1.5 pl-3 pr-1.5 py-1 bg-white border border-neutral-200 rounded-full text-xs text-neutral-700"
+                      >
+                        {editingCategoryId === cat.id ? (
+                          <input
+                            autoFocus
+                            value={editingCategoryName}
+                            onChange={(e) => setEditingCategoryName(e.target.value)}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter") handleRenameCategory(cat.id, editingCategoryName);
+                              if (e.key === "Escape") { setEditingCategoryId(null); setEditingCategoryName(""); }
+                            }}
+                            onBlur={() => handleRenameCategory(cat.id, editingCategoryName)}
+                            className="w-28 bg-neutral-50 border border-neutral-200 rounded px-1.5 py-0.5 text-xs outline-none focus:border-primary/50"
+                          />
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => { setEditingCategoryId(cat.id); setEditingCategoryName(cat.name); }}
+                            className="font-medium hover:text-primary transition-colors cursor-pointer"
+                            title="Click to rename"
+                          >
+                            {cat.name}
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteCategory(cat.id, cat.name)}
+                          className="p-0.5 text-neutral-400 hover:text-red-600 transition-colors cursor-pointer"
+                          title="Delete category"
+                        >
+                          <Trash2 className="w-3 h-3" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+
                   {pagesLoading ? (
                     <div className="py-12 flex justify-center items-center">
                       <span className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
@@ -3543,6 +3679,7 @@ export default function AdminDashboard() {
                           <tr>
                             <th className="px-6 py-4">Page Title</th>
                             <th className="px-6 py-4">URL Path (Slug)</th>
+                            <th className="px-6 py-4">Category</th>
                             <th className="px-6 py-4">Status</th>
                             <th className="px-6 py-4 text-right">Actions</th>
                           </tr>
@@ -3552,6 +3689,7 @@ export default function AdminDashboard() {
                             <tr key={p._id} className="hover:bg-neutral-50/50 transition-colors">
                               <td className="px-6 py-4 font-semibold text-foreground">{p.title}</td>
                               <td className="px-6 py-4 font-mono text-neutral-500">/{p.slug}</td>
+                              <td className="px-6 py-4 text-neutral-500">{p.category_name || "—"}</td>
                               <td className="px-6 py-4">
                                 <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold ${
                                   p.status === "published" 
@@ -3628,6 +3766,60 @@ export default function AdminDashboard() {
                               className="w-full bg-neutral-50 border border-neutral-200 focus:border-primary/50 focus:bg-white rounded-xl px-4 py-2.5 text-sm text-neutral-900 outline-none transition-all font-mono"
                             />
                           </div>
+                          <div>
+                            <label className="text-[10px] font-bold text-neutral-500 uppercase tracking-widest block mb-1">Category (Industry)</label>
+                            {!showNewCategoryInput ? (
+                              <select
+                                value={newPageCategoryId}
+                                onChange={(e) => {
+                                  if (e.target.value === "__new__") {
+                                    setShowNewCategoryInput(true);
+                                  } else {
+                                    setNewPageCategoryId(e.target.value);
+                                  }
+                                }}
+                                className="w-full bg-neutral-50 border border-neutral-200 focus:border-primary/50 focus:bg-white rounded-xl px-4 py-2.5 text-sm text-neutral-900 outline-none transition-all cursor-pointer"
+                              >
+                                <option value="">Uncategorized</option>
+                                {pageCategories.map((cat) => (
+                                  <option key={cat.id} value={cat.id}>{cat.name}</option>
+                                ))}
+                                <option value="__new__">+ Create new category…</option>
+                              </select>
+                            ) : (
+                              <div className="flex gap-2">
+                                <input
+                                  autoFocus
+                                  type="text"
+                                  value={newCategoryName}
+                                  onChange={(e) => setNewCategoryName(e.target.value)}
+                                  placeholder="e.g. Healthcare & Wellness"
+                                  className="flex-1 bg-neutral-50 border border-neutral-200 focus:border-primary/50 focus:bg-white rounded-xl px-4 py-2.5 text-sm text-neutral-900 outline-none transition-all"
+                                />
+                                <button
+                                  type="button"
+                                  onClick={async () => {
+                                    const created = await handleCreateCategory(newCategoryName);
+                                    if (created) {
+                                      setNewPageCategoryId(String(created.id));
+                                      setNewCategoryName("");
+                                      setShowNewCategoryInput(false);
+                                    }
+                                  }}
+                                  className="px-3 py-2 bg-neutral-800 text-white text-xs font-semibold rounded-lg hover:opacity-90 transition-all cursor-pointer"
+                                >
+                                  Add
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => { setShowNewCategoryInput(false); setNewCategoryName(""); }}
+                                  className="px-3 py-2 bg-neutral-100 text-neutral-700 text-xs font-semibold rounded-lg hover:bg-neutral-200 transition-all cursor-pointer"
+                                >
+                                  Cancel
+                                </button>
+                              </div>
+                            )}
+                          </div>
                           <div className="flex justify-end gap-2 mt-2">
                             <button
                               type="button"
@@ -3635,6 +3827,9 @@ export default function AdminDashboard() {
                                 setShowNewPageModal(false);
                                 setNewPageTitle("");
                                 setNewPageSlug("");
+                                setNewPageCategoryId("");
+                                setShowNewCategoryInput(false);
+                                setNewCategoryName("");
                               }}
                               className="px-4 py-2 bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-xs font-semibold rounded-lg transition-colors cursor-pointer"
                             >
@@ -3697,6 +3892,19 @@ export default function AdminDashboard() {
                           onChange={(e) => setEditingPage({ ...editingPage, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "") })}
                           className="w-full bg-white border border-neutral-200 focus:border-primary/50 rounded-xl px-4 py-2.5 text-sm text-neutral-900 outline-none font-mono"
                         />
+                      </div>
+                      <div>
+                        <label className="text-[10px] font-bold text-neutral-500 uppercase tracking-widest block mb-2">Category (Industry)</label>
+                        <select
+                          value={editingPage.category_id ?? ""}
+                          onChange={(e) => setEditingPage({ ...editingPage, category_id: e.target.value ? Number(e.target.value) : null })}
+                          className="w-full bg-white border border-neutral-200 focus:border-primary/50 rounded-xl px-4 py-2.5 text-sm text-neutral-900 outline-none cursor-pointer"
+                        >
+                          <option value="">Uncategorized</option>
+                          {pageCategories.map((cat) => (
+                            <option key={cat.id} value={cat.id}>{cat.name}</option>
+                          ))}
+                        </select>
                       </div>
                       <div>
                         <label className="text-[10px] font-bold text-neutral-500 uppercase tracking-widest block mb-2">Meta SEO Description</label>

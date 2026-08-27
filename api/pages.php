@@ -2,6 +2,7 @@
 require_once __DIR__ . '/db.php';
 
 $pdo = getDBConnection();
+ensureCategorySchema($pdo);
 $method = $_SERVER['REQUEST_METHOD'];
 
 if ($method === 'GET') {
@@ -17,7 +18,7 @@ if ($method === 'GET') {
         sendJSON(["message" => "Page not found"], 404);
     }
 
-    $stmt = $pdo->query("SELECT * FROM dynamic_pages ORDER BY updated_at DESC");
+    $stmt = $pdo->query("SELECT dp.*, pc.name AS category_name FROM dynamic_pages dp LEFT JOIN page_categories pc ON dp.category_id = pc.id ORDER BY dp.updated_at DESC");
     $pages = $stmt->fetchAll();
     foreach ($pages as &$p) {
         $p['sections'] = json_decode($p['sections'] ?? '[]', true);
@@ -42,10 +43,12 @@ if ($method === 'POST') {
     $metaImage = trim($input['metaImage'] ?? '');
     $status = trim($input['status'] ?? 'draft');
     $sections = json_encode($input['sections'] ?? []);
+    $categoryIdRaw = $input['categoryId'] ?? $input['category_id'] ?? null;
+    $categoryId = ($categoryIdRaw !== null && $categoryIdRaw !== '') ? (int) $categoryIdRaw : null;
 
     try {
-        $stmt = $pdo->prepare("INSERT INTO dynamic_pages (slug, title, meta_desc, meta_image, status, sections, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, NOW(), NOW())");
-        $stmt->execute([$slug, $title, $metaDesc, $metaImage, $status, $sections]);
+        $stmt = $pdo->prepare("INSERT INTO dynamic_pages (slug, title, meta_desc, meta_image, status, sections, category_id, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, NOW(), NOW())");
+        $stmt->execute([$slug, $title, $metaDesc, $metaImage, $status, $sections, $categoryId]);
         sendJSON(["id" => $pdo->lastInsertId(), "message" => "Page created successfully"]);
     } catch (PDOException $e) {
         if ($e->getCode() == '23000' || strpos($e->getMessage(), '1062') !== false) {
@@ -74,10 +77,12 @@ if ($method === 'PUT') {
     $metaImage = trim($input['metaImage'] ?? '');
     $status = trim($input['status'] ?? 'draft');
     $sections = json_encode($input['sections'] ?? []);
+    $categoryIdRaw = $input['categoryId'] ?? $input['category_id'] ?? null;
+    $categoryId = ($categoryIdRaw !== null && $categoryIdRaw !== '') ? (int) $categoryIdRaw : null;
 
     try {
-        $stmt = $pdo->prepare("UPDATE dynamic_pages SET title = ?, slug = ?, meta_desc = ?, meta_image = ?, status = ?, sections = ?, updated_at = NOW() WHERE id = ?");
-        $stmt->execute([$title, $slug, $metaDesc, $metaImage, $status, $sections, $id]);
+        $stmt = $pdo->prepare("UPDATE dynamic_pages SET title = ?, slug = ?, meta_desc = ?, meta_image = ?, status = ?, sections = ?, category_id = ?, updated_at = NOW() WHERE id = ?");
+        $stmt->execute([$title, $slug, $metaDesc, $metaImage, $status, $sections, $categoryId, $id]);
         sendJSON(["message" => "Page updated successfully"]);
     } catch (PDOException $e) {
         if ($e->getCode() == '23000' || strpos($e->getMessage(), '1062') !== false) {

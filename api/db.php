@@ -76,6 +76,35 @@ function ensureAdminSchema($pdo) {
     }
 }
 
+function ensureCategorySchema($pdo) {
+    static $checked = false;
+    if ($checked) return;
+    try {
+        $pdo->exec("CREATE TABLE IF NOT EXISTS `page_categories` (
+            `id` INT AUTO_INCREMENT PRIMARY KEY,
+            `name` VARCHAR(150) NOT NULL UNIQUE,
+            `slug` VARCHAR(150) NOT NULL UNIQUE,
+            `subheading` VARCHAR(255) DEFAULT '',
+            `order_index` INT DEFAULT 0,
+            `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+
+        $stmt = $pdo->query("SHOW COLUMNS FROM `dynamic_pages`");
+        $columns = $stmt ? $stmt->fetchAll(PDO::FETCH_COLUMN) : [];
+        if (!in_array('category_id', $columns)) {
+            $pdo->exec("ALTER TABLE `dynamic_pages` ADD COLUMN `category_id` INT DEFAULT NULL");
+            try {
+                $pdo->exec("ALTER TABLE `dynamic_pages` ADD CONSTRAINT `fk_dynamic_pages_category` FOREIGN KEY (`category_id`) REFERENCES `page_categories` (`id`) ON DELETE SET NULL");
+            } catch (Exception $e) {
+                // FK may already exist or engine may not support it here; column alone is sufficient for app logic.
+            }
+        }
+        $checked = true;
+    } catch (Exception $e) {
+        // Ignore if alter table fails or db restricted
+    }
+}
+
 function sendJSON($data, $statusCode = 200) {
     http_response_code($statusCode);
     echo json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
