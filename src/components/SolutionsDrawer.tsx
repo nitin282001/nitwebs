@@ -11,7 +11,7 @@ interface SolutionsDrawerProps {
   onScrollToSection?: (targetId: string) => void;
 }
 
-type TabType = "services" | "industries" | "hire";
+type TabType = "services" | "industries";
 
 // Custom SVGs — original geometric concept, accent color uses site primary token
 function TrianglesGraphic({ className = "w-16 h-16" }: { className?: string }) {
@@ -192,21 +192,7 @@ export default function SolutionsDrawer({
                     )}
                   </button>
 
-                  <button
-                    onClick={() => setActiveTab("hire")}
-                    className={`flex items-center justify-between w-full px-4 py-3 rounded-xl text-left font-headline text-base sm:text-lg transition-all cursor-pointer ${
-                      activeTab === "hire"
-                        ? "bg-foreground text-background font-normal shadow-sm"
-                        : "text-secondary-text font-normal hover:text-foreground hover:bg-muted"
-                    }`}
-                  >
-                    <span>Hire Talent</span>
-                    {activeTab === "hire" ? (
-                      <ArrowRight className="w-4 h-4 shrink-0" />
-                    ) : (
-                      <ArrowUpRight className="w-4 h-4 shrink-0 opacity-60" />
-                    )}
-                  </button>
+
                 </div>
 
                 {/* Bottom Left: Social Links */}
@@ -424,75 +410,7 @@ export default function SolutionsDrawer({
                   </div>
                 )}
 
-                {activeTab === "hire" && (
-                  <div className="flex flex-col gap-6">
-                    {(siteData?.solutionsDrawer?.hire || [
-                      {
-                        category: "Dedicated Engineers & Specialists",
-                        items: [
-                          { title: "Full-Stack Engineers", slug: "hire-fullstack", link: "/hire-fullstack" },
-                          { title: "AI & ML Specialists", slug: "hire-ai-ml", link: "/hire-ai-ml" },
-                          { title: "Cloud Architects", slug: "hire-cloud-architect", link: "/hire-cloud-architect" },
-                          { title: "DevOps Engineers", slug: "hire-devops", link: "/hire-devops" },
-                          { title: "Frontend Developers", slug: "hire-frontend", link: "/hire-frontend" },
-                          { title: "Mobile App Developers", slug: "hire-mobile", link: "/hire-mobile" },
-                        ]
-                      },
-                      {
-                        category: "Product, Design & QA Talent",
-                        items: [
-                          { title: "UI/UX Designers", slug: "hire-ui-ux", link: "/hire-ui-ux" },
-                          { title: "Product Managers", slug: "hire-product-managers", link: "/hire-product-managers" },
-                          { title: "QA & Automation Engineers", slug: "hire-qa", link: "/hire-qa" },
-                          { title: "Solution Architects", slug: "hire-architects", link: "/hire-architects" },
-                        ]
-                      }
-                    ]).map((block: any, hIdx: number) => {
-                      const visibleItems = (block.items || []).filter((item: any) => {
-                        const target = item.link !== undefined ? item.link : item.slug;
-                        return Boolean(target && String(target).trim() !== "");
-                      });
 
-                      if (visibleItems.length === 0) return null;
-
-                      return (
-                        <div
-                          key={block.category + hIdx}
-                          className="border border-border/80 rounded-2xl p-6 bg-surface/30 backdrop-blur-sm relative overflow-hidden transition-all hover:border-primary/40"
-                        >
-                          <div className="flex items-start justify-between mb-3">
-                            <div>
-                              <h3 className="text-lg sm:text-xl font-headline font-normal text-foreground">
-                                {block.category}
-                              </h3>
-                            </div>
-                            {hIdx % 2 === 0 ? (
-                              <TrianglesGraphic className="w-14 h-14 text-foreground/80 shrink-0" />
-                            ) : (
-                              <CirclesGraphic className="w-14 h-14 text-foreground/80 shrink-0" />
-                            )}
-                          </div>
-
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
-                            {visibleItems.map((item: any) => {
-                              const destination = item.link || item.slug;
-                              return (
-                                <button
-                                  key={item.title}
-                                  onClick={() => handleLinkClick(destination)}
-                                  className="text-left text-xs sm:text-sm font-sans text-secondary-text hover:text-foreground transition-colors py-1 cursor-pointer flex items-center gap-2 group"
-                                >
-                                  <span className="w-1.5 h-1.5 rounded-full bg-secondary-text/40 group-hover:bg-primary transition-all shrink-0" />
-                                  <span>{item.title}</span>
-                                </button>
-                              );
-                            })}
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
               </div>
             </div>
           </motion.div>
