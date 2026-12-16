@@ -34,7 +34,7 @@ export default function HeroSection({
       
       <div className="relative max-w-4xl mx-auto z-10 flex flex-col items-center">
         <Reveal>
-          <span className="px-3 py-1 rounded-full text-xs font-semibold tracking-wide bg-primary-tint/50 border border-primary/20 text-primary uppercase mb-6 inline-block">
+          <span className="px-3 py-1 rounded-full text-xs font-semibold tracking-wide bg-primary-tint/50 border border-primary/20 text-primary dark:bg-primary/15 dark:border-primary/40 dark:text-purple-300 uppercase mb-6 inline-block">
             {badge}
           </span>
         </Reveal>
