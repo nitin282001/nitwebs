@@ -76,6 +76,54 @@ function ensureAdminSchema($pdo) {
     }
 }
 
+// Adds visitor/lead-source columns to `contacts` on first use, so the live DB
+// upgrades itself without a manual phpMyAdmin step. Old rows keep NULLs.
+function ensureContactMetaSchema($pdo) {
+    static $checked = false;
+    if ($checked) return;
+    $wanted = [
+        'ip_address'       => "VARCHAR(45) DEFAULT NULL",
+        'country'          => "VARCHAR(8) DEFAULT NULL",
+        'region'           => "VARCHAR(120) DEFAULT NULL",
+        'city'             => "VARCHAR(120) DEFAULT NULL",
+        'user_agent'       => "VARCHAR(500) DEFAULT NULL",
+        'referrer'         => "VARCHAR(500) DEFAULT NULL",
+        'landing_page'     => "VARCHAR(500) DEFAULT NULL",
+        'page_url'         => "VARCHAR(500) DEFAULT NULL",
+        'utm_source'       => "VARCHAR(120) DEFAULT NULL",
+        'utm_medium'       => "VARCHAR(120) DEFAULT NULL",
+        'utm_campaign'     => "VARCHAR(120) DEFAULT NULL",
+        'visitor_timezone' => "VARCHAR(64) DEFAULT NULL",
+        'language'         => "VARCHAR(32) DEFAULT NULL",
+    ];
+    try {
+        $stmt = $pdo->query("SHOW COLUMNS FROM `contacts`");
+        $columns = $stmt ? $stmt->fetchAll(PDO::FETCH_COLUMN) : [];
+        foreach ($wanted as $col => $definition) {
+            if (!in_array($col, $columns)) {
+                $pdo->exec("ALTER TABLE `contacts` ADD COLUMN `$col` $definition");
+            }
+        }
+        $checked = true;
+    } catch (Exception $e) {
+        // Never block a lead submission because of a schema check.
+    }
+}
+
+// Real visitor IP. The site sits behind Cloudflare, so REMOTE_ADDR is a
+// Cloudflare edge address; CF-Connecting-IP carries the visitor's own IP.
+function getClientIp() {
+    $candidates = [
+        $_SERVER['HTTP_CF_CONNECTING_IP'] ?? '',
+        $_SERVER['REMOTE_ADDR'] ?? '',
+    ];
+    foreach ($candidates as $ip) {
+        $ip = trim($ip);
+        if ($ip !== '' && filter_var($ip, FILTER_VALIDATE_IP)) return $ip;
+    }
+    return null;
+}
+
 function ensureCategorySchema($pdo) {
     static $checked = false;
     if ($checked) return;

@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import GridDivider from "../components/GridDivider";
 import { ChevronDown, CheckCircle, Mail, Phone, MapPin, AlertCircle } from "lucide-react";
 import { API_BASE } from "../lib/api";
+import { getLeadMeta } from "../lib/attribution";
 import SpecularButton from "../components/ui/SpecularButton";
 import GradientFlow from "../components/ui/GradientFlow";
 import Silk from "../components/ui/Silk";
@@ -211,6 +212,7 @@ export default function ContactSection({
         subject: formSubject,
         message: formMessage.trim(),
         agreedToTerms: formAgreed,
+        meta: getLeadMeta(),
       }),
     })
       .then((res) => {

@@ -37,10 +37,66 @@ import {
   Send,
   Search,
   Sparkles,
-  Code
+  Code,
+  MapPin,
+  Monitor,
+  Link2,
+  Clock
 } from "lucide-react";
 
 import { hexToHsl } from "../lib/utils";
+
+// MySQL DATETIME ("2026-12-16 10:30:00") isn't valid ISO for every browser's
+// Date parser; swap the space for a "T" before parsing.
+function formatSubmittedAt(value?: string) {
+  if (!value) return "";
+  const date = new Date(String(value).replace(" ", "T"));
+  return isNaN(date.getTime()) ? String(value) : date.toLocaleString();
+}
+
+// Short "Chrome on Windows" style label from a User-Agent string.
+function describeUserAgent(ua?: string) {
+  if (!ua) return "";
+  const browser =
+    /Edg\//.test(ua) ? "Edge" :
+    /OPR\/|Opera/.test(ua) ? "Opera" :
+    /SamsungBrowser/.test(ua) ? "Samsung Internet" :
+    /Firefox\//.test(ua) ? "Firefox" :
+    /Chrome\//.test(ua) ? "Chrome" :
+    /Safari\//.test(ua) ? "Safari" : "Unknown browser";
+  const os =
+    /Android/.test(ua) ? "Android" :
+    /iPhone|iPad|iPod/.test(ua) ? "iOS" :
+    /Windows/.test(ua) ? "Windows" :
+    /Mac OS X/.test(ua) ? "macOS" :
+    /Linux/.test(ua) ? "Linux" : "Unknown OS";
+  const device = /Mobi|iPhone|Android.+Mobile/.test(ua) ? "Mobile" : /iPad|Tablet/.test(ua) ? "Tablet" : "Desktop";
+  return `${browser} on ${os} · ${device}`;
+}
+
+// Human-readable traffic source: UTM campaign tags first, then the referrer's site.
+function describeLeadSource(sub: any) {
+  if (sub.utm_source) {
+    return [sub.utm_source, sub.utm_medium, sub.utm_campaign && `(${sub.utm_campaign})`].filter(Boolean).join(" / ");
+  }
+  if (sub.referrer) {
+    try {
+      return new URL(sub.referrer).hostname.replace(/^www\./, "");
+    } catch {
+      return sub.referrer;
+    }
+  }
+  return "Direct / unknown";
+}
+
+function countryName(code?: string) {
+  if (!code) return "";
+  try {
+    return new Intl.DisplayNames(undefined, { type: "region" }).of(code) || code;
+  } catch {
+    return code;
+  }
+}
 
 import { API_BASE, getUploadUrl } from "../lib/api";
 import { DEFAULT_SITE_DATA } from "../lib/defaultSiteData";
@@ -2726,7 +2782,7 @@ export default function AdminDashboard() {
               ) : (
                 <div className="flex flex-col gap-5 border-t border-border pt-4">
                   {submissions.map((sub: any) => (
-                    <div key={sub._id} className="border border-border/80 rounded-xl p-5 flex flex-col gap-4 bg-neutral-50/50 hover:bg-neutral-50 transition-colors">
+                    <div key={sub.id ?? sub._id} className="border border-border/80 rounded-xl p-5 flex flex-col gap-4 bg-neutral-50/50 hover:bg-neutral-50 transition-colors">
                       <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-border/40 pb-3">
                         <div>
                           <span className="text-sm font-bold text-foreground block">{sub.name}</span>
@@ -2734,7 +2790,7 @@ export default function AdminDashboard() {
                         </div>
                         <div className="text-right">
                           <span className="text-[10px] text-neutral-400 font-mono block">
-                            {new Date(sub.createdAt).toLocaleString()}
+                            {formatSubmittedAt(sub.created_at || sub.createdAt)}
                           </span>
                           {sub.budget && (
                             <span className="inline-flex items-center gap-1 text-[10px] font-bold text-primary mt-1">
@@ -2757,10 +2813,10 @@ export default function AdminDashboard() {
                             <span><strong>Phone:</strong> {sub.phone}</span>
                           </div>
                         )}
-                        {sub.projectType && (
+                        {(sub.project_type || sub.projectType) && (
                           <div className="flex items-center gap-2 text-neutral-700">
                             <Briefcase className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
-                            <span><strong>Type:</strong> {sub.projectType}</span>
+                            <span><strong>Type:</strong> {sub.project_type || sub.projectType}</span>
                           </div>
                         )}
                         {sub.subject && (
@@ -2774,6 +2830,65 @@ export default function AdminDashboard() {
                       <div className="bg-white border border-border/60 rounded-xl p-4 text-sm text-neutral-800 leading-relaxed">
                         {sub.message}
                       </div>
+
+                      {(sub.ip_address || sub.user_agent || sub.country) ? (
+                        <div className="border-t border-border/40 pt-3">
+                          <span className="text-[10px] font-semibold uppercase tracking-wider text-neutral-400 block mb-2">Visitor details</span>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-neutral-700">
+                            <div className="flex items-center gap-2">
+                              <MapPin className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
+                              <span>
+                                <strong>Location:</strong>{" "}
+                                {[sub.city, sub.region, countryName(sub.country)].filter(Boolean).join(", ") || "Unknown"}
+                              </span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <Globe className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
+                              <span>
+                                <strong>IP:</strong>{" "}
+                                {sub.ip_address ? (
+                                  <a
+                                    href={`https://ipinfo.io/${sub.ip_address}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="font-mono text-primary hover:underline"
+                                    title="Look up this IP"
+                                  >
+                                    {sub.ip_address}
+                                  </a>
+                                ) : "Unknown"}
+                              </span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <Monitor className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
+                              <span title={sub.user_agent || ""}><strong>Device:</strong> {describeUserAgent(sub.user_agent) || "Unknown"}</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <Link2 className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
+                              <span title={sub.referrer || ""}><strong>Source:</strong> {describeLeadSource(sub)}</span>
+                            </div>
+                            {(sub.landing_page || sub.page_url) && (
+                              <div className="flex items-center gap-2 sm:col-span-2">
+                                <FileText className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
+                                <span className="break-all">
+                                  <strong>Pages:</strong> landed on <span className="font-mono">{sub.landing_page || "-"}</span>
+                                  {" · "}submitted from <span className="font-mono">{sub.page_url || "-"}</span>
+                                </span>
+                              </div>
+                            )}
+                            {(sub.visitor_timezone || sub.language) && (
+                              <div className="flex items-center gap-2 sm:col-span-2">
+                                <Clock className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
+                                <span><strong>Timezone / language:</strong> {[sub.visitor_timezone, sub.language].filter(Boolean).join(" · ")}</span>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      ) : (
+                        <p className="text-[10px] text-neutral-400 border-t border-border/40 pt-3">
+                          Visitor details weren't recorded for this inquiry (submitted before tracking was added).
+                        </p>
+                      )}
                     </div>
                   ))}
                 </div>
