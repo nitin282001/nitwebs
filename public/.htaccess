@@ -4,6 +4,7 @@ RewriteEngine On
 # Keep API routes and the database-backed sitemap out of the SPA fallback.
 RewriteRule ^api/ - [L]
 RewriteRule ^sitemap\.xml$ api/sitemap.php [L]
+RewriteRule ^llms\.txt$ api/llms.php [L]
 
 # React SPA — all non-file requests go through api/spa.php, which serves
 # index.html with a real 200 or 404 status depending on whether the route exists

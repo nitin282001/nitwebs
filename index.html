@@ -68,9 +68,31 @@
       {
         "@context": "https://schema.org",
         "@type": "Organization",
+        "@id": "https://nitwebs.com/#organization",
         "name": "Nitwebs",
         "url": "https://nitwebs.com/",
-        "logo": "https://nitwebs.com/favicon.svg",
+        "logo": "https://nitwebs.com/favicon.png",
+        "image": "https://nitwebs.com/og-image.png",
+        "areaServed": "Worldwide",
+        "knowsAbout": [
+          "Custom software development",
+          "SaaS product development",
+          "Web application development",
+          "Mobile app development",
+          "AI agents and automation",
+          "CRM and ERP development",
+          "Platform modernization",
+          "UI/UX design",
+          "Dedicated development teams"
+        ],
+        "sameAs": [
+          "https://in.linkedin.com/company/nitwebs",
+          "https://twitter.com/Nitwebs",
+          "https://clutch.co/profile/nitwebs",
+          "https://www.goodfirms.co/company/nitwebs",
+          "https://www.crunchbase.com/organization/nitwebs",
+          "https://www.glassdoor.co.in/Reviews/Nitwebs-Reviews-E9634221.htm"
+        ],
         "description": "AI-first software development company building custom software, SaaS applications, automation, and cloud infrastructure for businesses worldwide.",
         "email": "sales@nitwebs.com",
         "telephone": "+91-911-555-6455",
@@ -95,17 +117,57 @@
           "contactType": "sales",
           "email": "sales@nitwebs.com",
           "telephone": "+91-911-555-6455"
-        }
+        },
+        "department": [
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://nitwebs.com/#ludhiana",
+            "name": "Nitwebs Ludhiana",
+            "description": "Software, web and mobile app development company in Ludhiana, Punjab.",
+            "url": "https://nitwebs.com/",
+            "image": "https://nitwebs.com/og-image.png",
+            "email": "sales@nitwebs.com",
+            "telephone": "+91-911-555-6455",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "26 A, Model Town",
+              "addressLocality": "Ludhiana",
+              "addressRegion": "Punjab",
+              "addressCountry": "IN"
+            },
+            "parentOrganization": { "@id": "https://nitwebs.com/#organization" }
+          },
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://nitwebs.com/#greater-noida",
+            "name": "Nitwebs Greater Noida",
+            "description": "Software, web and mobile app development company in Greater Noida, Uttar Pradesh.",
+            "url": "https://nitwebs.com/",
+            "image": "https://nitwebs.com/og-image.png",
+            "email": "sales@nitwebs.com",
+            "telephone": "+91-911-555-6455",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Techzone 4, Greater Noida West",
+              "addressLocality": "Greater Noida",
+              "addressRegion": "Uttar Pradesh",
+              "addressCountry": "IN"
+            },
+            "parentOrganization": { "@id": "https://nitwebs.com/#organization" }
+          }
+        ]
       }
     </script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "WebSite",
+        "@id": "https://nitwebs.com/#website",
         "name": "Nitwebs",
-        "url": "https://nitwebs.com/"
+        "url": "https://nitwebs.com/",
+        "publisher": { "@id": "https://nitwebs.com/#organization" }
       }
-    </script>
+    </script>
   <script type="module" src="/src/main.tsx"></script>
 </head>
   <body>
