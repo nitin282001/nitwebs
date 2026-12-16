@@ -14,7 +14,7 @@ export const DEFAULT_SITE_DATA = {
       "#8e339e"
     ],
     "showThemeToggle": true,
-    "underConstruction": true
+    "underConstruction": false
   },
   "showcaseHeader": {
     "badge": "Portfolio Showcase",

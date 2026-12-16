@@ -293,7 +293,10 @@ export default function AdminDashboard() {
         setProfileError("");
       } else {
         if (res.status === 401 || res.status === 403) {
-          setProfileError(data.message || "Session expired or invalid token. Please log out and sign in again.");
+          // Token expired or invalid: send the admin back to the login screen
+          // instead of leaving them in a dashboard where every save fails.
+          handleLogout();
+          return;
         }
       }
     } catch (err) {
@@ -711,16 +714,26 @@ export default function AdminDashboard() {
     }
   };
 
-  const handleDeletePage = async (slugToDelete: string) => {
+  const handleDeletePage = async (pageToDelete: any) => {
     if (!confirm("Are you sure you want to delete this page?")) return;
     const token = localStorage.getItem("adminToken");
     try {
-      const res = await fetch(`${API_BASE}/pages/${slugToDelete}`, {
+      // The API deletes by numeric id (?id=), not by slug.
+      const pageId = pageToDelete.id ?? pageToDelete._id;
+      const res = await fetch(`${API_BASE}/pages?id=${encodeURIComponent(pageId)}`, {
         method: "DELETE",
         headers: { "Authorization": `Bearer ${token}` }
       });
-      if (!res.ok) throw new Error("Failed to delete page");
-      if (editingPage?.slug === slugToDelete) {
+      if (res.status === 401 || res.status === 403) {
+        alert("Your admin session has expired. Please sign in again.");
+        handleLogout();
+        return;
+      }
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.message || "Failed to delete page");
+      }
+      if (editingPage?.slug === pageToDelete.slug) {
         setEditingPage(null);
       }
       fetchPages();
@@ -3717,7 +3730,7 @@ export default function AdminDashboard() {
                                   <Eye className="w-4 h-4" />
                                 </a>
                                 <button
-                                  onClick={() => handleDeletePage(p.slug)}
+                                  onClick={() => handleDeletePage(p)}
                                   className="p-1 text-neutral-400 hover:text-red-600 transition-colors cursor-pointer"
                                   title="Delete Page"
                                 >

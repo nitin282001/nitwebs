@@ -18,7 +18,7 @@ const Careers = lazy(() => import("./pages/Careers"));
 const JobDetail = lazy(() => import("./pages/JobDetail"));
 
 function AppInner() {
-  const { siteData } = useSiteData();
+  const { siteData, loading } = useSiteData();
   const location = useLocation();
 
   useEffect(() => {
@@ -31,7 +31,10 @@ function AppInner() {
     }
   }, [location.pathname]);
 
-  const isUnderConstruction = siteData?.theme?.underConstruction === true;
+  // Only trust the maintenance flag once fresh content has arrived from the API.
+  // The bundled defaults and a browser's cached copy can be stale, and must
+  // never put visitors on the maintenance screen by themselves.
+  const isUnderConstruction = !loading && siteData?.theme?.underConstruction === true;
   const isAdminPath = window.location.pathname.startsWith("/admin");
 
   let isAdminLoggedIn = false;

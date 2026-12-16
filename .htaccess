@@ -5,9 +5,10 @@ RewriteEngine On
 RewriteRule ^api/ - [L]
 RewriteRule ^sitemap\.xml$ api/sitemap.php [L]
 
-# React SPA — serve index.html for all non-file requests
+# React SPA — all non-file requests go through api/spa.php, which serves
+# index.html with a real 200 or 404 status depending on whether the route exists
 RewriteCond %{REQUEST_FILENAME} !-f
-RewriteRule ^ index.html [QSA,L]
+RewriteRule ^ api/spa.php [QSA,L]
 
 # Block public access to submission logs
 <Files protected_submissions.jsonl>
