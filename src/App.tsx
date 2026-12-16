@@ -1,14 +1,16 @@
-import { Suspense, lazy } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Suspense, lazy, useEffect } from "react";
+import { Routes, Route, useLocation } from "react-router-dom";
 import { IntroProvider } from "./context/IntroContext";
 import { ThemeProvider } from "./context/ThemeContext";
 import { SiteDataProvider } from "./context/SiteDataContext";
-import HomeMain from "./pages/HomeMain";
+
 import CustomCursor from "./components/CustomCursor";
 import ThemeToggle from "./components/ThemeToggle";
 import { useSiteData } from "./hooks/useSiteData";
 import UnderConstruction from "./pages/UnderConstruction";
+import { updatePageSEO } from "./lib/seo";
 
+const HomeMain = lazy(() => import("./pages/HomeMain"));
 const AdminDashboard = lazy(() => import("./components/AdminDashboard"));
 const DynamicPage = lazy(() => import("./pages/DynamicPage"));
 const NotFound = lazy(() => import("./pages/NotFound"));
@@ -17,6 +19,17 @@ const JobDetail = lazy(() => import("./pages/JobDetail"));
 
 function AppInner() {
   const { siteData } = useSiteData();
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.pathname === "/admin" || location.pathname.startsWith("/admin/")) {
+      updatePageSEO({
+        title: "Admin Dashboard",
+        robots: "noindex, nofollow",
+        canonicalUrl: location.pathname
+      });
+    }
+  }, [location.pathname]);
 
   const isUnderConstruction = siteData?.theme?.underConstruction === true;
   const isAdminPath = window.location.pathname.startsWith("/admin");

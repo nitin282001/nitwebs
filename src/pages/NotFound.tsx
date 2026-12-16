@@ -1,8 +1,19 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import GridLines from "../components/GridLines";
+import { useEffect } from "react";
+import { updatePageSEO } from "../lib/seo";
 
 export default function NotFound() {
+  useEffect(() => {
+    updatePageSEO({
+      title: "Page not found | Nitwebs",
+      description: "The requested page could not be found on Nitwebs.",
+      robots: "noindex, nofollow",
+      canonicalUrl: window.location.pathname
+    });
+  }, []);
+
   return (
     <div className="relative isolate w-full min-h-screen flex flex-col items-center justify-center bg-background text-foreground select-none">
       {/* Grid line background */}

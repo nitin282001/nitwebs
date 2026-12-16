@@ -7,10 +7,19 @@ import GridLines from "../components/GridLines";
 import GridDivider from "../components/GridDivider";
 import { Reveal, StaggerGrid } from "../lib/animations";
 import { Briefcase, MapPin, Calendar } from "lucide-react";
+import { updatePageSEO } from "../lib/seo";
 
 export default function Careers() {
   const [jobs, setJobs] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    updatePageSEO({
+      title: "Careers at Nitwebs | Software Engineering Jobs",
+      description: "Explore software engineering and technology careers at Nitwebs. See current openings and learn how to join our product and engineering team.",
+      canonicalUrl: "/careers"
+    });
+  }, []);
 
   useEffect(() => {
     const fetchJobs = async () => {

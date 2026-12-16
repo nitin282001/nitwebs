@@ -22,9 +22,10 @@ export default function DynamicPage() {
     if (page?.title) {
       updatePageSEO({
         title: page.title,
-        description: page.meta_desc || page.metaDesc,
+        description: page.meta_desc || page.metaDesc || `Explore ${page.title} from Nitwebs, a custom software and digital product development company.`,
         image: page.meta_image || page.metaImage,
-        canonicalUrl: window.location.href
+        canonicalUrl: window.location.pathname,
+        robots: page.status && page.status !== "published" ? "noindex, nofollow" : "index, follow"
       });
     }
   }, [page]);
@@ -72,19 +73,15 @@ export default function DynamicPage() {
   }, []);
 
   useEffect(() => {
-    if (page) {
-      document.title = `${page.title} — Nitwebs`;
-      if (page.metaDesc) {
-        let meta = document.querySelector('meta[name="description"]');
-        if (!meta) {
-          meta = document.createElement("meta");
-          meta.setAttribute("name", "description");
-          document.head.appendChild(meta);
-        }
-        meta.setAttribute("content", page.metaDesc);
-      }
+    if (error) {
+      updatePageSEO({
+        title: "Page not found",
+        description: "The requested page could not be found on Nitwebs.",
+        robots: "noindex, nofollow",
+        canonicalUrl: window.location.pathname
+      });
     }
-  }, [page]);
+  }, [error]);
 
   if (loading) {
     return (

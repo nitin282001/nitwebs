@@ -1,6 +1,10 @@
 ﻿Options -MultiViews
 RewriteEngine On
 
+# Keep API routes and the database-backed sitemap out of the SPA fallback.
+RewriteRule ^api/ - [L]
+RewriteRule ^sitemap\.xml$ api/sitemap.php [L]
+
 # React SPA — serve index.html for all non-file requests
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^ index.html [QSA,L]

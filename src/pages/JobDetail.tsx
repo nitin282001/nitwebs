@@ -22,10 +22,22 @@ export default function JobDetail() {
       updatePageSEO({
         title: `${job.title} - Careers`,
         description: job.summary || `Apply for ${job.title} position at Nitwebs.`,
-        canonicalUrl: window.location.href
+        canonicalUrl: window.location.pathname,
+        robots: job.status === "closed" ? "noindex, nofollow" : "index, follow"
       });
     }
   }, [job]);
+
+  useEffect(() => {
+    if (notFound) {
+      updatePageSEO({
+        title: "Job not found | Careers at Nitwebs",
+        description: "This job opening is no longer available.",
+        robots: "noindex, nofollow",
+        canonicalUrl: window.location.pathname
+      });
+    }
+  }, [notFound]);
 
   // Form states
   const [name, setName] = useState("");

@@ -8,6 +8,7 @@ export interface SEOMetadata {
   image?: string;
   ogImage?: string;
   canonicalUrl?: string;
+  ogUrl?: string;
   robots?: string;
   googleVerification?: string;
   bingVerification?: string;
@@ -25,6 +26,22 @@ function setOrCreateMeta(selector: string, attrName: string, attrVal: string, co
     document.getElementsByTagName("head")[0].appendChild(el);
   }
   el.content = content;
+}
+
+function getCanonicalUrl(value: string) {
+  const url = new URL(value, window.location.origin);
+  url.search = "";
+  url.hash = "";
+  return url.toString();
+}
+
+function limitMetaDescription(value: string) {
+  const normalized = value.replace(/\s+/g, " ").trim();
+  if (normalized.length <= 160) return normalized;
+
+  const shortened = normalized.slice(0, 157);
+  const lastWordBoundary = shortened.lastIndexOf(" ");
+  return `${shortened.slice(0, lastWordBoundary > 0 ? lastWordBoundary : 157).trim()}…`;
 }
 
 function injectHtmlWithScripts(containerId: string, parentNode: HTMLElement, rawHtml: string) {
@@ -68,9 +85,10 @@ export function updatePageSEO(seo: SEOMetadata) {
 
   const rawDesc = seo.metaDescription || seo.description;
   if (rawDesc) {
-    setOrCreateMeta("meta[name='description']", "name", "description", rawDesc);
-    setOrCreateMeta("meta[property='og:description']", "property", "og:description", rawDesc);
-    setOrCreateMeta("meta[name='twitter:description']", "name", "twitter:description", rawDesc);
+    const description = limitMetaDescription(rawDesc);
+    setOrCreateMeta("meta[name='description']", "name", "description", description);
+    setOrCreateMeta("meta[property='og:description']", "property", "og:description", description);
+    setOrCreateMeta("meta[name='twitter:description']", "name", "twitter:description", description);
   }
 
   const rawKeywords = seo.metaKeywords || seo.keywords;
@@ -84,9 +102,7 @@ export function updatePageSEO(seo: SEOMetadata) {
     setOrCreateMeta("meta[name='twitter:image']", "name", "twitter:image", rawImage);
   }
 
-  if (seo.robots) {
-    setOrCreateMeta("meta[name='robots']", "name", "robots", seo.robots);
-  }
+  setOrCreateMeta("meta[name='robots']", "name", "robots", seo.robots || "index, follow");
 
   if (seo.googleVerification) {
     setOrCreateMeta("meta[name='google-site-verification']", "name", "google-site-verification", seo.googleVerification);
@@ -103,7 +119,8 @@ export function updatePageSEO(seo: SEOMetadata) {
       canonical.rel = "canonical";
       document.getElementsByTagName("head")[0].appendChild(canonical);
     }
-    canonical.href = seo.canonicalUrl;
+    canonical.href = getCanonicalUrl(seo.canonicalUrl);
+    setOrCreateMeta("meta[property='og:url']", "property", "og:url", seo.ogUrl || canonical.href);
   }
 
   // Handle Google Analytics (GA4) Injection
