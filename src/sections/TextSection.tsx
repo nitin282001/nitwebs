@@ -47,7 +47,7 @@ export default function TextSection({
                 </h2>
               </Reveal>
               <Reveal>
-                <p className="text-secondary-text text-sm sm:text-base font-sans leading-relaxed">
+                <p className="text-secondary-text text-sm sm:text-base font-sans leading-relaxed whitespace-pre-line">
                   {desc}
                 </p>
               </Reveal>
@@ -76,7 +76,7 @@ export default function TextSection({
               </h2>
             </Reveal>
             <Reveal>
-              <p className="text-secondary-text text-sm sm:text-base font-sans leading-relaxed">
+              <p className="text-secondary-text text-sm sm:text-base font-sans leading-relaxed whitespace-pre-line">
                 {desc}
               </p>
             </Reveal>

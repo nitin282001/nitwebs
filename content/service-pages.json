@@ -1,0 +1,660 @@
+[
+  {
+    "slug": "product-engineering-services",
+    "title": "Product Engineering & Custom Software Development",
+    "metaDesc": "Custom software, SaaS, web and mobile app development from MVP to scale. Senior-led product engineering by Nitwebs, Ludhiana and Greater Noida, India.",
+    "status": "draft",
+    "sections": [
+      {
+        "_id": "pe-hero",
+        "type": "hero",
+        "badge": "Product Engineering",
+        "title": "Custom software, built to grow with your business",
+        "desc": "We design and build web applications, SaaS platforms and mobile apps, from the first MVP to a product used every day. A senior engineer owns the technical side, so you always know who is responsible.",
+        "btnText": "Discuss your product",
+        "btnLink": "#contact"
+      },
+      {
+        "_id": "pe-intro",
+        "type": "text",
+        "badge": "Who this is for",
+        "title": "For founders and teams who need a product, not just code",
+        "desc": "Maybe you are a founder with an idea that needs a first version in front of users. Maybe your business has outgrown spreadsheets and off-the-shelf tools. Or you already have a product and need it to handle more users, more features and more integrations.\n\nNitwebs is a software development company with teams in Ludhiana (Punjab) and Greater Noida (Uttar Pradesh), working with clients in India and worldwide. We take a product from idea to launch and keep improving it afterwards."
+      },
+      {
+        "_id": "pe-cards",
+        "type": "cards",
+        "badge": "What we build",
+        "title": "Product engineering services",
+        "desc": "One team for the whole product lifecycle: planning, design, development, launch and support.",
+        "cards": [
+          {
+            "icon": "Cpu",
+            "title": "MVP development",
+            "desc": "A focused first version that proves your idea with real users, built so it can grow without a rewrite."
+          },
+          {
+            "icon": "Globe",
+            "title": "Web application development",
+            "desc": "Secure, fast web applications and customer portals, built on proven frameworks such as Laravel and React."
+          },
+          {
+            "icon": "Cloud",
+            "title": "SaaS product development",
+            "desc": "Multi-tenant SaaS platforms with subscriptions, user roles, admin panels and the reporting your customers expect."
+          },
+          {
+            "icon": "Phone",
+            "title": "Mobile app development",
+            "desc": "Mobile apps for iOS and Android that share a backend with your web product."
+          },
+          {
+            "icon": "Layers",
+            "title": "API-first and headless architecture",
+            "desc": "Clean APIs that let your web app, mobile app and partners work from the same data."
+          },
+          {
+            "icon": "CheckCircle",
+            "title": "Senior-led delivery",
+            "desc": "Experienced engineers make the technical decisions and stay accountable for them, from the first sprint to launch."
+          }
+        ]
+      },
+      {
+        "_id": "pe-process",
+        "type": "cards",
+        "badge": "How we work",
+        "title": "From idea to launch in four stages",
+        "desc": "The same process on every project, so you always know what happens next.",
+        "cards": [
+          {
+            "icon": "MessageSquare",
+            "title": "01 Discovery & strategy",
+            "desc": "We learn your business, users and goals, then agree the product scope, technology stack and roadmap."
+          },
+          {
+            "icon": "Layers",
+            "title": "02 Solution architecture",
+            "desc": "We design the system architecture and user experience so the product stays fast and flexible as it grows."
+          },
+          {
+            "icon": "Workflow",
+            "title": "03 Agile development",
+            "desc": "We build in short sprints with continuous testing, and you see working software at every milestone."
+          },
+          {
+            "icon": "Activity",
+            "title": "04 Launch & growth",
+            "desc": "After launch we monitor performance, fix issues and keep improving the product with you."
+          }
+        ]
+      },
+      {
+        "_id": "pe-faq",
+        "type": "faq",
+        "badge": "FAQ",
+        "title": "Product engineering questions",
+        "desc": "What clients usually ask before starting a project with us.",
+        "faqs": [
+          {
+            "q": "Can you build an MVP first and scale it later?",
+            "a": "Yes. We scope the MVP around the features that prove your idea, and build it on an architecture that can grow, so scaling does not mean starting again."
+          },
+          {
+            "q": "Which technologies do you use?",
+            "a": "We choose the stack for the product, not the other way round. Our engineers work with Laravel, modern JavaScript frameworks such as React, cloud platforms and AI tooling, and we explain the trade-offs before you decide."
+          },
+          {
+            "q": "Who owns the source code?",
+            "a": "You do. The code, designs and data we create for your product belong to your business, and we work under a strict NDA."
+          },
+          {
+            "q": "Do you support the product after launch?",
+            "a": "Yes. We offer ongoing support, maintenance and continuous improvement, and many clients keep working with us long after launch."
+          },
+          {
+            "q": "Do you work with clients outside India?",
+            "a": "Yes. Our teams are based in Ludhiana and Greater Noida, and we work with clients in India and abroad, with regular updates and a dedicated project manager."
+          }
+        ]
+      },
+      {
+        "_id": "pe-cta",
+        "type": "cta",
+        "title": "Have a product idea or a product that needs to grow?",
+        "desc": "Tell us what you are building. We will review the scope and suggest a practical first step.",
+        "btnText": "Talk to an engineer",
+        "btnLink": "#contact"
+      },
+      {
+        "_id": "pe-contact",
+        "type": "contact",
+        "badge": "Contact",
+        "title": "Start your project",
+        "desc": "Share a few details and our team will get back to you."
+      }
+    ]
+  },
+  {
+    "slug": "enterprise-modernization-services",
+    "title": "Enterprise Modernization & ERP Development Services",
+    "metaDesc": "Legacy system modernization, ERP and CRM customization, system integration and cloud migration by Nitwebs, a software company in Ludhiana, India.",
+    "status": "draft",
+    "sections": [
+      {
+        "_id": "em-hero",
+        "type": "hero",
+        "badge": "Enterprise & Platform Modernization",
+        "title": "Modernize the systems your business runs on",
+        "desc": "We upgrade legacy software, implement and customize ERP and CRM systems, connect the tools you already use, and move your platforms to the cloud, without stopping your day-to-day operations.",
+        "btnText": "Review my system",
+        "btnLink": "#contact"
+      },
+      {
+        "_id": "em-intro",
+        "type": "text",
+        "badge": "The problem",
+        "title": "When the software holding you up starts holding you back",
+        "desc": "Many businesses run on systems that were built years ago: they are slow, hard to change, do not talk to newer tools, and depend on a few people who know how they work.\n\nWe help you decide what to keep, what to rebuild and what to replace, then make the change step by step so your team keeps working while the new system comes online."
+      },
+      {
+        "_id": "em-cards",
+        "type": "cards",
+        "badge": "What we do",
+        "title": "Modernization services",
+        "desc": "Practical upgrades that reduce risk and make your systems easier to change.",
+        "cards": [
+          {
+            "icon": "Layers",
+            "title": "Legacy system modernization",
+            "desc": "Re-architect or rebuild ageing applications on modern frameworks while keeping your business rules and data intact."
+          },
+          {
+            "icon": "Factory",
+            "title": "ERP implementation & customization",
+            "desc": "Set up and tailor ERP systems to how your business actually works, including custom modules and reports."
+          },
+          {
+            "icon": "Building2",
+            "title": "CRM development",
+            "desc": "Custom CRM systems and CRM customization that fit your sales and service processes."
+          },
+          {
+            "icon": "Workflow",
+            "title": "System integration",
+            "desc": "Connect your ERP, CRM, website, payment and third-party tools so data flows without manual re-entry."
+          },
+          {
+            "icon": "Globe",
+            "title": "CMS & platform modernization",
+            "desc": "Move outdated websites and content platforms to modern, maintainable CMS and headless setups."
+          },
+          {
+            "icon": "Cloud",
+            "title": "Cloud migration & optimization",
+            "desc": "Move applications and infrastructure to the cloud and tune them for performance, security and cost."
+          }
+        ]
+      },
+      {
+        "_id": "em-approach",
+        "type": "text",
+        "badge": "Our approach",
+        "title": "Change in stages, not in one risky switch",
+        "desc": "We start by mapping your current system: what it does, who uses it and where it breaks. Then we agree a plan that moves the most valuable parts first.\n\nEvery stage is tested for performance, security and reliability before it goes live, and you get regular updates and full visibility from a dedicated project manager. Your data and source code are protected under a strict NDA."
+      },
+      {
+        "_id": "em-faq",
+        "type": "faq",
+        "badge": "FAQ",
+        "title": "Modernization questions",
+        "desc": "Common questions about upgrading business systems.",
+        "faqs": [
+          {
+            "q": "Do we have to replace our whole system at once?",
+            "a": "No. We usually modernize in stages, moving the most valuable or most fragile parts first, so your business keeps running during the change."
+          },
+          {
+            "q": "Will we lose our existing data?",
+            "a": "No. Data migration is planned and tested as part of the project, and we check the migrated data with your team before the old system is switched off."
+          },
+          {
+            "q": "Can you customize an ERP we already use?",
+            "a": "Yes. We can add custom modules, reports and integrations to your existing ERP, or help you move to a new one if that makes more sense."
+          },
+          {
+            "q": "Can you connect our systems to each other?",
+            "a": "Yes. We build integrations between ERP, CRM, e-commerce, payment and other business tools so information moves automatically."
+          }
+        ]
+      },
+      {
+        "_id": "em-cta",
+        "type": "cta",
+        "title": "Is an old system slowing your team down?",
+        "desc": "Tell us what you run today and what is not working. We will suggest where to start.",
+        "btnText": "Get a modernization review",
+        "btnLink": "#contact"
+      },
+      {
+        "_id": "em-contact",
+        "type": "contact",
+        "badge": "Contact",
+        "title": "Talk to our team",
+        "desc": "Share a few details about your current system and our team will get back to you."
+      }
+    ]
+  },
+  {
+    "slug": "ui-ux-design-services",
+    "title": "UI/UX Design Services",
+    "metaDesc": "Product UX and interface design, design systems, user research and usability testing, and conversion-focused web and mobile interfaces by Nitwebs, India.",
+    "status": "draft",
+    "sections": [
+      {
+        "_id": "ux-hero",
+        "type": "hero",
+        "badge": "UI/UX & Experience Design",
+        "title": "Interfaces people understand at first glance",
+        "desc": "We design web and mobile products that are clear to use and built to convert, backed by user research and tested with real people before they are built.",
+        "btnText": "Discuss your design",
+        "btnLink": "#contact"
+      },
+      {
+        "_id": "ux-intro",
+        "type": "text",
+        "badge": "Why it matters",
+        "title": "Good design is how users decide to stay",
+        "desc": "Users judge a product in seconds. If they cannot find what they need, they leave, however good the technology behind it is.\n\nOur designers work alongside our engineers, so every screen we design is one we know how to build, and the design system we create keeps your product consistent as it grows."
+      },
+      {
+        "_id": "ux-cards",
+        "type": "cards",
+        "badge": "What we design",
+        "title": "UI/UX design services",
+        "desc": "From early research to a design system your developers can build from.",
+        "cards": [
+          {
+            "icon": "Palette",
+            "title": "Product UX & interaction design",
+            "desc": "User flows, wireframes and interactive prototypes that make complex tasks feel simple."
+          },
+          {
+            "icon": "Layers",
+            "title": "Design systems",
+            "desc": "Reusable components, styles and guidelines that keep large products consistent and faster to build."
+          },
+          {
+            "icon": "MessageSquare",
+            "title": "User research & usability testing",
+            "desc": "Interviews and usability tests that show how real users behave, so decisions are based on evidence."
+          },
+          {
+            "icon": "ShoppingBag",
+            "title": "Conversion-focused interfaces",
+            "desc": "Landing pages, sign-up flows and checkouts designed to turn visitors into customers."
+          },
+          {
+            "icon": "Phone",
+            "title": "Web and mobile UI design",
+            "desc": "Clean, responsive interfaces for websites, web apps and mobile apps."
+          },
+          {
+            "icon": "CheckCircle",
+            "title": "UX audits",
+            "desc": "A review of your existing product that finds where users struggle and what to fix first."
+          }
+        ]
+      },
+      {
+        "_id": "ux-faq",
+        "type": "faq",
+        "badge": "FAQ",
+        "title": "Design questions",
+        "desc": "What clients often ask about our design work.",
+        "faqs": [
+          {
+            "q": "Can you redesign an existing product?",
+            "a": "Yes. We usually start with a UX audit of your current product, then redesign the screens and flows that matter most to your users and your business."
+          },
+          {
+            "q": "Do you also build what you design?",
+            "a": "Yes. Our designers and engineers work as one team, so designs are handed over as working software rather than as files someone else has to interpret."
+          },
+          {
+            "q": "Do you test designs with users?",
+            "a": "Yes. We test prototypes with users before development, which is cheaper than fixing problems after launch."
+          },
+          {
+            "q": "What will we receive at the end?",
+            "a": "Depending on the project: user flows, wireframes, high-fidelity designs, an interactive prototype and a design system, all owned by your business."
+          }
+        ]
+      },
+      {
+        "_id": "ux-cta",
+        "type": "cta",
+        "title": "Want a product your users enjoy using?",
+        "desc": "Tell us about your product and your users. We will suggest where design can make the biggest difference.",
+        "btnText": "Talk to a designer",
+        "btnLink": "#contact"
+      },
+      {
+        "_id": "ux-contact",
+        "type": "contact",
+        "badge": "Contact",
+        "title": "Start a design project",
+        "desc": "Share a few details and our team will get back to you."
+      }
+    ]
+  },
+  {
+    "slug": "digital-growth-services",
+    "title": "SEO, E-commerce & Digital Growth Services",
+    "metaDesc": "SEO, performance marketing, analytics, branding, e-commerce development and CRO by Nitwebs, a digital agency in Ludhiana and Greater Noida, India.",
+    "status": "draft",
+    "sections": [
+      {
+        "_id": "dg-hero",
+        "type": "hero",
+        "badge": "Growth & Digital Enablement",
+        "title": "Get found, win customers and sell more online",
+        "desc": "We help businesses grow online with SEO, performance marketing, analytics, branding, e-commerce platforms and conversion optimization, built by the same team that builds your website.",
+        "btnText": "Plan my growth",
+        "btnLink": "#contact"
+      },
+      {
+        "_id": "dg-intro",
+        "type": "text",
+        "badge": "Our view",
+        "title": "Growth works best when marketing and engineering sit together",
+        "desc": "A fast, well-built website ranks better and converts better. Because Nitwebs is a software company first, we fix the technical issues that hold growth back, such as slow pages, poor tracking or a checkout that loses customers, as well as the marketing on top.\n\nWe work with businesses in Ludhiana, Greater Noida and across India, as well as clients abroad."
+      },
+      {
+        "_id": "dg-cards",
+        "type": "cards",
+        "badge": "What we do",
+        "title": "Digital growth services",
+        "desc": "Everything you need to be found online and turn visitors into customers.",
+        "cards": [
+          {
+            "icon": "Activity",
+            "title": "SEO",
+            "desc": "Technical SEO, on-page optimization and content that helps your business show up on Google and in AI search answers."
+          },
+          {
+            "icon": "Star",
+            "title": "Performance marketing",
+            "desc": "Paid campaigns that are measured and optimized against real business results."
+          },
+          {
+            "icon": "CheckCircle",
+            "title": "Analytics & tracking",
+            "desc": "Set up analytics and conversion tracking so you know which channels bring customers."
+          },
+          {
+            "icon": "Palette",
+            "title": "Branding & digital identity",
+            "desc": "Logos, visual identity and brand systems that look consistent everywhere your customers see you."
+          },
+          {
+            "icon": "ShoppingBag",
+            "title": "E-commerce development",
+            "desc": "Online stores and e-commerce platforms with the payments, catalogue and integrations your business needs."
+          },
+          {
+            "icon": "Workflow",
+            "title": "CRO & experimentation",
+            "desc": "Testing and improving pages, forms and checkouts so more visitors become customers."
+          }
+        ]
+      },
+      {
+        "_id": "dg-faq",
+        "type": "faq",
+        "badge": "FAQ",
+        "title": "Digital growth questions",
+        "desc": "Common questions about SEO, e-commerce and online growth.",
+        "faqs": [
+          {
+            "q": "How long does SEO take to show results?",
+            "a": "SEO builds over months rather than days. Technical fixes can help quickly, while content and authority grow over time. We report progress regularly so you can see what is changing."
+          },
+          {
+            "q": "Can you help us appear in AI search tools like ChatGPT?",
+            "a": "Yes. AI search tools rely on pages they can read and trust, so we make sure your site is readable by AI crawlers, has clear structured data, and explains your services in plain language."
+          },
+          {
+            "q": "Can you build or improve our online store?",
+            "a": "Yes. We build new e-commerce platforms and improve existing ones, including speed, checkout, payments and integrations with your inventory or ERP."
+          },
+          {
+            "q": "Do you work with small businesses?",
+            "a": "Yes. We work with businesses of different sizes and shape the plan around your goals and budget."
+          }
+        ]
+      },
+      {
+        "_id": "dg-cta",
+        "type": "cta",
+        "title": "Ready to grow your business online?",
+        "desc": "Tell us where you are today and where you want to be. We will suggest the first steps.",
+        "btnText": "Get a growth plan",
+        "btnLink": "#contact"
+      },
+      {
+        "_id": "dg-contact",
+        "type": "contact",
+        "badge": "Contact",
+        "title": "Talk to our growth team",
+        "desc": "Share a few details and our team will get back to you."
+      }
+    ]
+  },
+  {
+    "slug": "data-ai-services",
+    "title": "Data, AI & Automation Services",
+    "metaDesc": "AI agents, workflow automation, data pipelines and BI dashboards by Nitwebs, an AI-first software company in Ludhiana and Greater Noida, India.",
+    "status": "draft",
+    "sections": [
+      {
+        "_id": "ai-hero",
+        "type": "hero",
+        "badge": "Data, AI & Platform Intelligence",
+        "title": "Put your data and AI to work",
+        "desc": "We build AI agents, automate repetitive workflows, and turn scattered business data into dashboards your team can act on, built into the software you already use.",
+        "btnText": "Explore an AI project",
+        "btnLink": "#contact"
+      },
+      {
+        "_id": "ai-intro",
+        "type": "text",
+        "badge": "Practical AI",
+        "title": "AI that solves a real business problem",
+        "desc": "Nitwebs is an AI-first software development company. We start from the task you want done faster or better, such as answering customer questions, processing documents, qualifying leads or reporting on operations, and only then choose the AI and data tools to do it.\n\nThe result is software your team uses every day, connected to your existing systems and data, not a demo that sits on a shelf."
+      },
+      {
+        "_id": "ai-cards",
+        "type": "cards",
+        "badge": "What we build",
+        "title": "Data and AI services",
+        "desc": "From clean data foundations to AI features inside your products.",
+        "cards": [
+          {
+            "icon": "Cpu",
+            "title": "AI agents & chatbots",
+            "desc": "AI assistants that answer customers, support your team and work from your own business knowledge."
+          },
+          {
+            "icon": "Workflow",
+            "title": "Workflow automation",
+            "desc": "Automate repetitive tasks such as data entry, document processing and approvals across your tools."
+          },
+          {
+            "icon": "Layers",
+            "title": "Applied AI & AI/ML enablement",
+            "desc": "Add AI features to your existing products, from smart search to classification and content generation."
+          },
+          {
+            "icon": "Cloud",
+            "title": "Data architecture & pipelines",
+            "desc": "Bring data from different systems together in a modern, reliable data stack."
+          },
+          {
+            "icon": "Activity",
+            "title": "Analytics & BI dashboards",
+            "desc": "Dashboards and reports that give managers a live view of sales, operations and performance."
+          },
+          {
+            "icon": "Lock",
+            "title": "Secure by design",
+            "desc": "Your data stays protected, with access controls and strict NDAs on every project."
+          }
+        ]
+      },
+      {
+        "_id": "ai-faq",
+        "type": "faq",
+        "badge": "FAQ",
+        "title": "AI and data questions",
+        "desc": "What businesses ask before starting an AI project.",
+        "faqs": [
+          {
+            "q": "Where should a business start with AI?",
+            "a": "Start with one repetitive, high-volume task that costs your team time, such as answering common questions or processing documents. We help you pick it, build it, and measure the result before expanding."
+          },
+          {
+            "q": "Can AI work with our existing software and data?",
+            "a": "Yes. We connect AI features to your current systems, such as your CRM, ERP, website or databases, rather than asking you to replace them."
+          },
+          {
+            "q": "Is our business data safe?",
+            "a": "Yes. We design every AI and data project with access controls and work under a strict NDA, and we explain where your data is processed before we build."
+          },
+          {
+            "q": "Can you build dashboards from data in different systems?",
+            "a": "Yes. We bring data from different sources together and build BI dashboards that update automatically."
+          }
+        ]
+      },
+      {
+        "_id": "ai-cta",
+        "type": "cta",
+        "title": "Have a task you wish AI could handle?",
+        "desc": "Tell us about it. We will tell you honestly whether AI is the right fix and what it would take.",
+        "btnText": "Discuss an AI idea",
+        "btnLink": "#contact"
+      },
+      {
+        "_id": "ai-contact",
+        "type": "contact",
+        "badge": "Contact",
+        "title": "Talk to our AI team",
+        "desc": "Share a few details and our team will get back to you."
+      }
+    ]
+  },
+  {
+    "slug": "dedicated-team-services",
+    "title": "Dedicated Development Teams & Staff Augmentation",
+    "metaDesc": "Hire dedicated developers and engineering teams, or add engineers to your team with flexible engagement models. Nitwebs, Ludhiana and Greater Noida.",
+    "status": "draft",
+    "sections": [
+      {
+        "_id": "dt-hero",
+        "type": "hero",
+        "badge": "Dedicated Teams & Technology Partnerships",
+        "title": "Add skilled engineers to your team, without the hiring delay",
+        "desc": "Hire a dedicated development team or add individual engineers to your existing team. You get experienced people who work as part of your company, with clear ownership and accountability.",
+        "btnText": "Build my team",
+        "btnLink": "#contact"
+      },
+      {
+        "_id": "dt-intro",
+        "type": "text",
+        "badge": "Who this is for",
+        "title": "When you need to move faster than hiring allows",
+        "desc": "Hiring good engineers takes months. A dedicated team from Nitwebs lets you start sooner, scale up or down as your roadmap changes, and keep the knowledge in a stable team instead of a rotating set of freelancers.\n\nOur engineers are based in Ludhiana and Greater Noida, India, and work with companies in India and abroad, with regular updates and a dedicated project manager."
+      },
+      {
+        "_id": "dt-cards",
+        "type": "cards",
+        "badge": "How you can work with us",
+        "title": "Engagement models",
+        "desc": "Pick the model that fits your stage. You can change it as you grow.",
+        "cards": [
+          {
+            "icon": "Building2",
+            "title": "Dedicated product team",
+            "desc": "A complete team of engineers, designers and a project manager who work only on your product."
+          },
+          {
+            "icon": "Cpu",
+            "title": "Dedicated developers",
+            "desc": "Hire dedicated developers, such as Laravel, full-stack, mobile or AI engineers, who work as part of your team."
+          },
+          {
+            "icon": "Layers",
+            "title": "Staff augmentation",
+            "desc": "Add engineers to your existing team to fill skill gaps or meet a deadline, under your direction."
+          },
+          {
+            "icon": "Workflow",
+            "title": "Platform & maintenance teams",
+            "desc": "A long-term team that maintains, secures and improves your existing platforms."
+          },
+          {
+            "icon": "CheckCircle",
+            "title": "Clear ownership",
+            "desc": "Every engagement has named people accountable for delivery, with agreed milestones and reporting."
+          },
+          {
+            "icon": "Activity",
+            "title": "Flexible scaling",
+            "desc": "Grow or shrink the team as your roadmap changes, without long hiring cycles."
+          }
+        ]
+      },
+      {
+        "_id": "dt-faq",
+        "type": "faq",
+        "badge": "FAQ",
+        "title": "Dedicated team questions",
+        "desc": "Common questions about hiring a team through Nitwebs.",
+        "faqs": [
+          {
+            "q": "What is the difference between a dedicated team and staff augmentation?",
+            "a": "A dedicated team is a complete team that owns delivery of your product, managed by Nitwebs. Staff augmentation adds individual engineers to your existing team, working under your direction."
+          },
+          {
+            "q": "Can we interview the developers first?",
+            "a": "Yes. You can review and interview the engineers before they join your project."
+          },
+          {
+            "q": "How do we stay in control of the work?",
+            "a": "You get regular updates, access to the work in progress and a dedicated project manager, and you decide the priorities."
+          },
+          {
+            "q": "Who owns the code the team writes?",
+            "a": "Your business owns the code and work produced for you, and every engagement is covered by a strict NDA."
+          }
+        ]
+      },
+      {
+        "_id": "dt-cta",
+        "type": "cta",
+        "title": "Need engineers on your project soon?",
+        "desc": "Tell us the skills you need and how long for. We will suggest the right team setup.",
+        "btnText": "Request a team",
+        "btnLink": "#contact"
+      },
+      {
+        "_id": "dt-contact",
+        "type": "contact",
+        "badge": "Contact",
+        "title": "Talk to us about your team",
+        "desc": "Share a few details and our team will get back to you."
+      }
+    ]
+  }
+]

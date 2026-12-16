@@ -788,7 +788,10 @@ export default function HomeMain({ siteData: initialSiteData }: HomeMainProps) {
                   }
                 ]
             ).map((box: any, idx: number) => {
-              const hasLink = Boolean(box.link && String(box.link).trim() !== "");
+              const rawLink = String(box.link || "").trim();
+              const hasLink = rawLink !== "" && rawLink !== "#" && rawLink !== "undefined";
+              const href = hasLink ? (rawLink.startsWith("/") || /^https?:\/\//.test(rawLink) ? rawLink : `/${rawLink}`) : undefined;
+              const CardTag: any = hasLink ? motion.a : motion.div;
 
               const renderInline = (str: string) => {
                 if (!str) return null;
@@ -807,16 +810,18 @@ export default function HomeMain({ siteData: initialSiteData }: HomeMainProps) {
               };
 
               return (
-                <motion.div
+                <CardTag
                   key={box.title + idx}
+                  href={href}
                   initial={{ opacity: 0, y: 15 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: idx * 0.08 }}
-                  onClick={() => {
-                    if (hasLink) {
-                      const target = box.link.startsWith("/") ? box.link : `/${box.link}`;
-                      navigate(target);
+                  onClick={(e: React.MouseEvent) => {
+                    // Real <a href> so crawlers can follow it; client-side nav for same-site paths.
+                    if (href && href.startsWith("/") && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                      e.preventDefault();
+                      navigate(href);
                     }
                   }}
                   className={`p-6 sm:p-7 flex flex-col justify-between border-b border-border transition-colors group ${
@@ -849,7 +854,7 @@ export default function HomeMain({ siteData: initialSiteData }: HomeMainProps) {
                       ))}
                     </ul>
                   </div>
-                </motion.div>
+                </CardTag>
               );
             })}
           </div>

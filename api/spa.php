@@ -341,6 +341,52 @@ if ($count === 0) {
         $title = $page['title'] . ' | Nitwebs';
         $description = plain($page['meta_desc'] ?: ('Explore ' . $page['title'] . ' from Nitwebs, a custom software and digital product development company.'));
         $sections = json_decode($page['sections'] ?? '[]', true);
+        if (!is_array($sections)) $sections = [];
+        $pageUrl = 'https://nitwebs.com/' . rawurlencode($page['slug']);
+
+        // Service schema, tied to the Organization in index.html, for pages filed
+        // under a "Services" category or whose slug ends in "-services".
+        $isService = (bool) preg_match('/-services$/', $page['slug'])
+            || (bool) rows("SELECT 1 FROM dynamic_pages dp JOIN page_categories pc ON pc.id = dp.category_id
+                            WHERE dp.slug = ? AND LOWER(pc.name) LIKE '%service%' LIMIT 1", [$page['slug']]);
+        if ($isService) {
+            $offers = [];
+            foreach ($sections as $s) {
+                if (($s['type'] ?? '') !== 'cards') continue;
+                foreach (($s['cards'] ?? []) as $card) {
+                    if (empty($card['title'])) continue;
+                    $offers[] = ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service',
+                        'name' => plain($card['title'], 120), 'description' => plain($card['desc'] ?? '', 300)]];
+                }
+                break; // first cards block = what the service covers
+            }
+            $service = [
+                '@context' => 'https://schema.org',
+                '@type' => 'Service',
+                '@id' => $pageUrl . '#service',
+                'name' => plain($page['title'], 120),
+                'serviceType' => plain($page['title'], 120),
+                'description' => plain($page['meta_desc'] ?: $page['title'], 300),
+                'url' => $pageUrl,
+                'provider' => ['@id' => 'https://nitwebs.com/#organization'],
+                'areaServed' => [['@type' => 'Country', 'name' => 'India'], ['@type' => 'Place', 'name' => 'Worldwide']],
+            ];
+            if ($offers) $service['hasOfferCatalog'] = ['@type' => 'OfferCatalog', 'name' => plain($page['title'], 120), 'itemListElement' => $offers];
+            $extraSchema[] = $service;
+        }
+
+        // FAQPage schema from any FAQ blocks on the page.
+        $faqSchema = [];
+        foreach ($sections as $s) {
+            if (($s['type'] ?? '') !== 'faq') continue;
+            foreach (($s['faqs'] ?? []) as $f) {
+                if (empty($f['q']) || empty($f['a'])) continue;
+                $faqSchema[] = ['@type' => 'Question', 'name' => plain($f['q'], 300),
+                    'acceptedAnswer' => ['@type' => 'Answer', 'text' => plain($f['a'], 1000)]];
+            }
+        }
+        if ($faqSchema) $extraSchema[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqSchema];
+
         $body .= '<header><h1>' . e($page['title']) . '</h1>'
             . (!empty($page['meta_desc']) ? paragraphs($page['meta_desc']) : '') . '</header>'
             . '<article>' . sectionText(is_array($sections) ? $sections : []) . '</article>'
