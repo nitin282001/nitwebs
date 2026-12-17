@@ -1,0 +1,5 @@
+# Everything in /assets is built by Vite with a content hash in its file name,
+# so a given URL never changes: let browsers and Cloudflare keep it for a year.
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, max-age=31536000, immutable"
+</IfModule>

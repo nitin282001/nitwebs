@@ -8,6 +8,13 @@ export const fadeUp = {
   show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
 };
 
+// Slide-only variant for above-the-fold text: it is visible from the first
+// paint (no opacity:0 start), so it never holds back Largest Contentful Paint.
+export const riseIn = {
+  hidden: { y: 16 },
+  show: { y: 0, transition: { duration: 0.6, ease: EASE } },
+};
+
 export const staggerContainer = {
   hidden: {},
   show: { transition: { staggerChildren: 0.08, delayChildren: 0.05 } },

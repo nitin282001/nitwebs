@@ -270,7 +270,7 @@ export default function Footer({ logoConfig: propsLogoConfig }: FooterProps) {
                 const badge = (
                   <div className="py-1 flex items-center justify-start transition-all duration-200 hover:scale-[1.02] origin-left">
                     {platform.imageUrl ? (
-                      <img src={platform.imageUrl} alt={platform.name} className="h-6 max-w-[130px] object-contain object-left" />
+                      <img src={platform.imageUrl} alt={platform.name} width={130} height={24} loading="lazy" decoding="async" className="h-6 w-auto max-w-[130px] object-contain object-left" />
                     ) : (
                       <span className="text-sm font-medium text-secondary-text hover:text-foreground whitespace-nowrap transition-colors">{platform.name}</span>
                     )}

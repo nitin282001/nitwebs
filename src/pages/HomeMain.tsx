@@ -51,7 +51,7 @@ import GridDivider from "../components/GridDivider";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import AboutUsSection from "../sections/AboutUsSection";
-import { Reveal, StaggerGrid, fadeUp, staggerContainer } from "../lib/animations";
+import { Reveal, StaggerGrid, fadeUp, riseIn, staggerContainer } from "../lib/animations";
 import { hexToHsl } from "../lib/utils";
 import SpecularButton from "../components/ui/SpecularButton";
 import IndustriesOrbit from "../sections/IndustriesOrbit";
@@ -205,7 +205,7 @@ function OrbitRing({ icons, radius, duration }: { icons: OrbitIconData[]; radius
   const resume = () => controlsRef.current?.play();
 
   return (
-    <div className="absolute inset-0 pointer-events-none">
+    <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
       {icons.map((item) => (
         <OrbitIcon key={item.name} {...item} radius={radius} angle={angle} onPause={pause} onResume={resume} />
       ))}
@@ -600,6 +600,9 @@ export default function HomeMain({ siteData: initialSiteData }: HomeMainProps) {
       {/* Header / Navbar */}
       <Header logoConfig={siteData?.logo} scrollProgress={scrollProgress} />
 
+      {/* display:contents keeps the existing flex layout; the element is only
+          here to give the page its <main> landmark. */}
+      <main className="contents">
       {/* Hero Section */}
       <section id="hero" className="light relative w-full pt-16 pb-4 lg:pt-16 lg:pb-12 px-6 overflow-hidden">
         <GridDivider />
@@ -624,13 +627,13 @@ export default function HomeMain({ siteData: initialSiteData }: HomeMainProps) {
             variants={staggerContainer}
           >
             <motion.h1
-              variants={fadeUp}
+              variants={riseIn}
               className="text-[19px] sm:text-[28px] md:text-[36px] font-normal leading-[1.2] tracking-[-0.02em] font-headline text-foreground"
             >
               {hero.title}
             </motion.h1>
 
-            <motion.p variants={fadeUp} className="text-secondary-text text-xs sm:text-base max-w-[240px] sm:max-w-sm mt-2">
+            <motion.p variants={riseIn} className="text-secondary-text text-xs sm:text-base max-w-[240px] sm:max-w-sm mt-2">
               {hero.desc}
             </motion.p>
 
@@ -685,7 +688,7 @@ export default function HomeMain({ siteData: initialSiteData }: HomeMainProps) {
                   return (
                     <div key={idx} className="flex items-center justify-center shrink-0 grayscale opacity-100 hover:grayscale-0 transition-all">
                       {logo.imageUrl ? (
-                        <img src={logo.imageUrl} alt={logo.name || "Brand logo"} className="h-16 sm:h-20 max-w-[220px] sm:max-w-[300px] object-contain" />
+                        <img src={logo.imageUrl} alt={logo.name || "Brand logo"} width={220} height={80} loading="lazy" decoding="async" className="h-16 sm:h-20 w-auto max-w-[220px] sm:max-w-[300px] object-contain" />
                       ) : (
                         <BrandIcon className="w-16 h-16 sm:w-20 sm:h-20 text-foreground" />
                       )}
@@ -995,7 +998,11 @@ export default function HomeMain({ siteData: initialSiteData }: HomeMainProps) {
                       <div className="relative overflow-hidden aspect-video border-t border-border bg-muted">
                         <img
                           src={project.image}
-                          alt={project.title}
+                      alt={project.title}
+                          width={1600}
+                          height={900}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                         />
                       </div>
@@ -1046,6 +1053,10 @@ export default function HomeMain({ siteData: initialSiteData }: HomeMainProps) {
                     <img
                       src={project.image}
                       alt={project.title}
+                      width={1600}
+                      height={900}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     />
                   </div>
@@ -1171,6 +1182,7 @@ export default function HomeMain({ siteData: initialSiteData }: HomeMainProps) {
 
       {/* Contact + CTA Section */}
       <ContactSection />
+      </main>
 
       {/* Footer */}
       <Footer logoConfig={siteData?.logo} />

@@ -39,6 +39,8 @@ export default function NitwebsLogo({
       <motion.img
         src={logoConfig.darkImageUrl}
         alt={logoConfig?.text || "Nitwebs"}
+        width={128}
+        height={32}
         className={`object-contain max-h-8 w-auto ${className}`}
         {...fadeAnimation}
       />
@@ -51,6 +53,8 @@ export default function NitwebsLogo({
       <motion.img
         src={logoConfig.imageUrl}
         alt={logoConfig?.text || "Nitwebs"}
+        width={128}
+        height={32}
         className={`object-contain max-h-8 w-auto ${className}`}
         {...fadeAnimation}
       />

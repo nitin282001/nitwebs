@@ -1,11 +1,13 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, lazy, Suspense } from "react";
 import GridDivider from "../components/GridDivider";
 import { ChevronDown, CheckCircle, Mail, Phone, MapPin, AlertCircle } from "lucide-react";
 import { API_BASE } from "../lib/api";
 import { getLeadMeta } from "../lib/attribution";
 import SpecularButton from "../components/ui/SpecularButton";
 import GradientFlow from "../components/ui/GradientFlow";
-import Silk from "../components/ui/Silk";
+// three.js + @react-three/fiber are ~290 KB gzipped: load the Silk background
+// only when the contact panel gets near the viewport, not with the homepage.
+const Silk = lazy(() => import("../components/ui/Silk"));
 import PhoneInput, { isValidPhoneNumber, type Country } from "react-phone-number-input/min";
 import "react-phone-number-input/style.css";
 import "./ContactSection.css";
@@ -245,17 +247,39 @@ export default function ContactSection({
     setFieldErrors({});
   };
 
+  const panelRef = useRef<HTMLDivElement>(null);
+  const [showSilk, setShowSilk] = useState(false);
+  useEffect(() => {
+    const el = panelRef.current;
+    if (!el || prefersReducedMotion) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setShowSilk(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "600px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [prefersReducedMotion]);
+
   return (
     <section id="contact" className="relative py-24 px-6 bg-surface/30">
       <GridDivider />
       <div className="max-w-6xl mx-auto">
         {/* Main Solid Panel Card */}
-        <div className="relative w-full rounded-3xl overflow-hidden bg-primary px-8 py-12 sm:p-12 lg:p-16 shadow-2xl flex flex-col lg:flex-row gap-12 items-center justify-between border border-primary/20">
+        <div ref={panelRef} className="relative w-full rounded-3xl overflow-hidden bg-primary px-8 py-12 sm:p-12 lg:p-16 shadow-2xl flex flex-col lg:flex-row gap-12 items-center justify-between border border-primary/20">
           {prefersReducedMotion ? (
             <GradientFlow className="pointer-events-none" />
           ) : (
             <div className="absolute inset-0 pointer-events-none">
-              <Silk color="#5b1a72" speed={3.5} scale={0.7} noiseIntensity={1.2} rotation={0} />
+              {showSilk && (
+                <Suspense fallback={null}>
+                  <Silk color="#5b1a72" speed={3.5} scale={0.7} noiseIntensity={1.2} rotation={0} />
+                </Suspense>
+              )}
             </div>
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
@@ -413,9 +437,10 @@ export default function ContactSection({
                     </div>
 
                     <div>
-                      <label className="text-[10px] font-bold text-white/50 uppercase tracking-widest block mb-2">Inquiry About (required)</label>
+                      <label htmlFor="contact-inquiry" className="text-[10px] font-bold text-white/50 uppercase tracking-widest block mb-2">Inquiry About (required)</label>
                       <div className="relative">
                         <select
+                          id="contact-inquiry"
                           value={formSubject}
                           onChange={(e) => setFormSubject(e.target.value)}
                           className="w-full bg-white/8 border border-white/15 focus:border-primary-tint/60 rounded-xl pl-4 pr-9 py-3 text-sm text-white outline-none appearance-none cursor-pointer backdrop-blur-sm transition-all truncate"
