@@ -457,9 +457,9 @@ export default function HomeMain({ siteData: initialSiteData }: HomeMainProps) {
   };
 
   const hero = (siteData?.hero && siteData.hero.title) ? siteData.hero : {
-    badge: "AI-first software development",
-    title: "Nitwebs",
-    desc: "We engineer AI products, scalable software, SaaS platforms, mobile apps, and automation systems for ambitious companies worldwide."
+    badge: "",
+    title: "Building Software That Powers Modern Businesses",
+    desc: "We design and build secure, scalable digital products that accelerate business growth."
   };
 
   const processList = (Array.isArray(siteData?.process) && siteData.process.length > 0) ? siteData.process : PROCESS_STEPS;

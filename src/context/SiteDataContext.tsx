@@ -57,7 +57,15 @@ interface SiteDataContextValue {
 const SiteDataContext = createContext<SiteDataContextValue | null>(null);
 
 export function SiteDataProvider({ children }: { children: ReactNode }) {
-  const [siteData, setSiteData] = useState<any>(() => readCache(CONTENT_CACHE_KEY) || DEFAULT_SITE_DATA);
+  // Order: cached copy from a previous visit, else the live text sections
+  // api/spa.php inlined into the page, over the bundled defaults (which only
+  // fill the image-heavy sections until /api/content arrives).
+  const [siteData, setSiteData] = useState<any>(() => {
+    const cached = readCache(CONTENT_CACHE_KEY);
+    if (cached) return cached;
+    const inlined = (window as any).__NW_SITE_TEXT__;
+    return inlined && typeof inlined === "object" ? { ...DEFAULT_SITE_DATA, ...inlined } : DEFAULT_SITE_DATA;
+  });
   const [navData, setNavData] = useState<any>(() => readCache(NAV_CACHE_KEY));
   const [footerData, setFooterData] = useState<any>(() => readCache(FOOTER_CACHE_KEY));
   const [loading, setLoading] = useState(true);

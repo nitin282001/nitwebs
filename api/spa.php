@@ -177,6 +177,7 @@ $title = null;          // null = keep index.html's homepage tags
 $description = null;
 $body = '';
 $extraSchema = [];
+$siteText = [];         // small site_content sections inlined for the first render
 
 $count = count($segments);
 
@@ -184,6 +185,14 @@ if ($count === 0) {
     // Home
     $c = jsonRow('SELECT data FROM site_content ORDER BY id DESC LIMIT 1');
     if ($c) {
+        // Hand the app the live text sections up front, so a first-time
+        // visitor (and Googlebot) never renders the bundled placeholder copy
+        // while /api/content loads. Image-heavy sections (base64 logos,
+        // showcase, industries) are megabytes, so only small ones go inline.
+        foreach ($c as $k => $v) {
+            $j = json_encode($v, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+            if ($j !== false && strlen($j) <= 20000) $siteText[$k] = $v;
+        }
         $hero = $c['hero'] ?? [];
         $body .= '<header><h1>' . e($hero['title'] ?? 'Nitwebs: custom software, web and app development') . '</h1>'
             . paragraphs($hero['desc'] ?? '') . '</header>';
@@ -448,6 +457,11 @@ if ($extraSchema) {
         if ($json) $scripts .= '<script type="application/ld+json">' . $json . "</script>\n";
     }
     $html = preg_replace('#</head>#', $scripts . '</head>', $html, 1);
+}
+
+if ($siteText) {
+    $json = json_encode($siteText, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP);
+    if ($json) $html = preg_replace('#</head>#', '<script>window.__NW_SITE_TEXT__=' . $json . "</script>\n</head>", $html, 1);
 }
 
 if ($body !== '' || $status === 404) {

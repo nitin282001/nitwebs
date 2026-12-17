@@ -33,9 +33,9 @@ export const DEFAULT_SITE_DATA = {
     "desc": ""
   },
   "hero": {
-    "badge": "AI-first software development",
-    "title": "AI-first software that builds businesses",
-    "desc": "a"
+    "badge": "",
+    "title": "Building Software That Powers Modern Businesses",
+    "desc": "We design and build secure, scalable digital products that accelerate business growth."
   },
   "industriesHeader": {
     "badge": "INDUSTRIES WE SERVE",
