@@ -8,11 +8,18 @@ $defaultContent = json_decode("{\n  \"logo\": {\n    \"text\": \"nitwebs\",\n   
 
 if ($method === 'GET') {
     header("Cache-Control: no-cache, no-store, must-revalidate");
-    $stmt = $pdo->query("SELECT data FROM site_content ORDER BY id DESC LIMIT 1");
+    $stmt = $pdo->query("SELECT id, data FROM site_content ORDER BY id DESC LIMIT 1");
     $row = $stmt->fetch();
     if ($row && !empty($row['data'])) {
         $decoded = json_decode($row['data'], true);
         if ($decoded && is_array($decoded) && isset($decoded['hero'])) {
+            // One-time migration of older saves: move inline base64 images to files.
+            if (strpos($row['data'], '"data:image/') !== false && externalizeDataUris($decoded)) {
+                try {
+                    $pdo->prepare("UPDATE site_content SET data = ? WHERE id = ?")
+                        ->execute([json_encode($decoded, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE), $row['id']]);
+                } catch (Throwable $e) { /* still serve the converted data */ }
+            }
             sendJSON($decoded);
         }
     }
@@ -25,6 +32,7 @@ if ($method === 'POST' || $method === 'PUT') {
     if (!$input) {
         sendJSON(["message" => "Invalid JSON payload"], 400);
     }
+    externalizeDataUris($input); // store uploaded images as files, not base64 in the row
     $json = json_encode($input, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
     
     $stmt = $pdo->query("SELECT id FROM site_content ORDER BY id DESC LIMIT 1");

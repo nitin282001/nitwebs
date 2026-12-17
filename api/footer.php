@@ -23,11 +23,18 @@ $defaultFooter = [
 ];
 
 if ($method === 'GET') {
-    $stmt = $pdo->query("SELECT data FROM footer ORDER BY id DESC LIMIT 1");
+    $stmt = $pdo->query("SELECT id, data FROM footer ORDER BY id DESC LIMIT 1");
     $row = $stmt->fetch();
     if ($row && !empty($row['data'])) {
         $decoded = json_decode($row['data'], true);
         if ($decoded && is_array($decoded) && isset($decoded['columns'])) {
+            // One-time migration of older saves: move inline base64 images to files.
+            if (strpos($row['data'], '"data:image/') !== false && externalizeDataUris($decoded)) {
+                try {
+                    $pdo->prepare("UPDATE footer SET data = ? WHERE id = ?")
+                        ->execute([json_encode($decoded, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE), $row['id']]);
+                } catch (Throwable $e) { /* still serve the converted data */ }
+            }
             sendJSON($decoded);
         }
     }
@@ -40,6 +47,7 @@ if ($method === 'POST' || $method === 'PUT') {
     if (!$input) {
         sendJSON(["message" => "Invalid JSON payload"], 400);
     }
+    externalizeDataUris($input); // store uploaded images as files, not base64 in the row
     $json = json_encode($input, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
     
     $stmt = $pdo->query("SELECT id FROM footer ORDER BY id DESC LIMIT 1");

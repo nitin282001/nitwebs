@@ -241,3 +241,86 @@ function verifyAdminToken() {
     
     return $data;
 }
+
+// ---------------------------------------------------------------------------
+// Inline images -> files.
+// The admin uploads images as base64 data URIs inside the JSON it saves, which
+// made /api/content ~13 MB. These helpers write each data-URI image to
+// api/uploads/content/<sha1>.<ext> (content-addressed: same image, same file)
+// and put the URL in its place. Large rasters are resized to at most
+// IMG_MAX_WIDTH and re-encoded as WebP when GD can do it and the result is
+// smaller; otherwise the original bytes are kept.
+// api/uploads is excluded from the deploy rsync, so these files persist.
+
+const IMG_MAX_WIDTH = 1600;
+const IMG_REENCODE_OVER = 150 * 1024;
+
+function storeDataUriImage(string $uri): ?string {
+    if (!preg_match('#^data:image/(png|jpe?g|gif|webp|svg\+xml);base64,(.+)$#s', $uri, $m)) return null;
+    $bytes = base64_decode($m[2], true);
+    if ($bytes === false || $bytes === '') return null;
+
+    $ext = ['png' => 'png', 'jpg' => 'jpg', 'jpeg' => 'jpg', 'gif' => 'gif', 'webp' => 'webp', 'svg+xml' => 'svg'][$m[1]];
+    if ($ext !== 'svg' && $ext !== 'gif' && strlen($bytes) > IMG_REENCODE_OVER) {
+        $smaller = reencodeImageAsWebp($bytes);
+        if ($smaller !== null) { $bytes = $smaller; $ext = 'webp'; }
+    }
+
+    $dir = __DIR__ . '/uploads/content';
+    if (!is_dir($dir) && !@mkdir($dir, 0755, true)) return null;
+    if (!is_file($dir . '/.htaccess')) {
+        // File names are content hashes, so a file never changes: cache it hard.
+        @file_put_contents($dir . '/.htaccess',
+            "<FilesMatch \"\\.(php|phtml|pl|py|cgi)$\">\n  Order Allow,Deny\n  Deny from all\n</FilesMatch>\n"
+            . "<IfModule mod_headers.c>\n  Header set Cache-Control \"public, max-age=31536000, immutable\"\n</IfModule>\n");
+    }
+    $name = sha1($bytes) . '.' . $ext;
+    $path = $dir . '/' . $name;
+    if (!is_file($path) && @file_put_contents($path, $bytes) === false) return null;
+    return '/api/uploads/content/' . $name;
+}
+
+function reencodeImageAsWebp(string $bytes): ?string {
+    if (!function_exists('imagecreatefromstring') || !function_exists('imagewebp')) return null;
+    $src = @imagecreatefromstring($bytes);
+    if (!$src) return null;
+    $w = imagesx($src);
+    $h = imagesy($src);
+    if ($w > IMG_MAX_WIDTH) {
+        $nh = max(1, (int) round($h * IMG_MAX_WIDTH / $w));
+        $dst = imagecreatetruecolor(IMG_MAX_WIDTH, $nh);
+        imagealphablending($dst, false);
+        imagesavealpha($dst, true);
+        imagefill($dst, 0, 0, imagecolorallocatealpha($dst, 0, 0, 0, 127));
+        imagecopyresampled($dst, $src, 0, 0, 0, 0, IMG_MAX_WIDTH, $nh, $w, $h);
+        imagedestroy($src);
+        $src = $dst;
+    } else {
+        if (!imageistruecolor($src)) imagepalettetotruecolor($src);
+        imagealphablending($src, false);
+        imagesavealpha($src, true);
+    }
+    ob_start();
+    $ok = imagewebp($src, null, 82);
+    $out = ob_get_clean();
+    imagedestroy($src);
+    return ($ok && $out !== '' && strlen($out) < strlen($bytes)) ? $out : null;
+}
+
+// Walks decoded JSON and swaps every data-URI image for a stored file URL.
+// Returns true if anything changed. A failed write leaves the data URI as is.
+function externalizeDataUris(&$value): bool {
+    if (is_array($value)) {
+        $changed = false;
+        foreach ($value as &$v) {
+            if (externalizeDataUris($v)) $changed = true;
+        }
+        unset($v);
+        return $changed;
+    }
+    if (is_string($value) && strncmp($value, 'data:image/', 11) === 0) {
+        $url = storeDataUriImage($value);
+        if ($url !== null) { $value = $url; return true; }
+    }
+    return false;
+}
