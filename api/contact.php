@@ -86,4 +86,21 @@ if ($method === 'POST') {
     sendJSON(["message" => "Submission received successfully"]);
 }
 
+if ($method === 'DELETE') {
+    verifyAdminToken();
+    // Accept /api/contact?id=5 or /api/contact/5
+    $id = $_GET['id'] ?? null;
+    if (!$id) {
+        $path = trim(parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) ?? '', '/');
+        $last = basename($path);
+        if (ctype_digit($last)) $id = $last;
+    }
+    if (!$id || !ctype_digit((string) $id)) sendJSON(["message" => "Valid inquiry ID is required"], 400);
+
+    $stmt = $pdo->prepare("DELETE FROM contacts WHERE id = ?");
+    $stmt->execute([(int) $id]);
+    if ($stmt->rowCount() === 0) sendJSON(["message" => "Inquiry not found"], 404);
+    sendJSON(["message" => "Inquiry deleted"]);
+}
+
 sendJSON(["message" => "Method not allowed"], 405);

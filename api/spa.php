@@ -378,7 +378,7 @@ if ($count === 0) {
                 'description' => plain($page['meta_desc'] ?: $page['title'], 300),
                 'url' => $pageUrl,
                 'provider' => ['@id' => 'https://nitwebs.com/#organization'],
-                'areaServed' => [['@type' => 'Country', 'name' => 'India'], ['@type' => 'Place', 'name' => 'Worldwide']],
+                'areaServed' => [['@type' => 'Country', 'name' => 'United States'], ['@type' => 'Country', 'name' => 'United Kingdom'], ['@type' => 'Place', 'name' => 'Europe'], ['@type' => 'Country', 'name' => 'Australia'], ['@type' => 'Country', 'name' => 'India']],
             ];
             if ($offers) $service['hasOfferCatalog'] = ['@type' => 'OfferCatalog', 'name' => plain($page['title'], 120), 'itemListElement' => $offers];
             $extraSchema[] = $service;

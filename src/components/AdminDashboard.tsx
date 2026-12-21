@@ -921,6 +921,23 @@ export default function AdminDashboard() {
     }
   };
 
+  const handleDeleteSubmission = async (sub: any) => {
+    const id = sub.id ?? sub._id;
+    if (!id) return;
+    if (!confirm(`Delete the inquiry from ${sub.name || sub.email}? This cannot be undone.`)) return;
+    const token = localStorage.getItem("adminToken");
+    try {
+      const res = await fetch(`${API_BASE}/contact?id=${encodeURIComponent(id)}`, {
+        method: "DELETE",
+        headers: { "Authorization": `Bearer ${token}` }
+      });
+      if (!res.ok) throw new Error("Failed to delete inquiry");
+      setSubmissions((prev: any[]) => prev.filter((s: any) => (s.id ?? s._id) !== id));
+    } catch (err: any) {
+      alert(err.message);
+    }
+  };
+
   const handleDeleteApp = async (idToDelete: string) => {
     if (!confirm("Are you sure you want to delete this job application?")) return;
     const token = localStorage.getItem("adminToken");
@@ -2789,9 +2806,20 @@ export default function AdminDashboard() {
                           <span className="text-xs text-neutral-500">{sub.email}</span>
                         </div>
                         <div className="text-right">
-                          <span className="text-[10px] text-neutral-400 font-mono block">
-                            {formatSubmittedAt(sub.created_at || sub.createdAt)}
-                          </span>
+                          <div className="flex items-center justify-end gap-2">
+                            <span className="text-[10px] text-neutral-400 font-mono block">
+                              {formatSubmittedAt(sub.created_at || sub.createdAt)}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteSubmission(sub)}
+                              className="text-neutral-400 hover:text-red-500 p-1 cursor-pointer"
+                              title="Delete inquiry"
+                              aria-label={`Delete inquiry from ${sub.name || sub.email}`}
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          </div>
                           {sub.budget && (
                             <span className="inline-flex items-center gap-1 text-[10px] font-bold text-primary mt-1">
                               <DollarSign className="w-3 h-3" /> Budget: {sub.budget}
