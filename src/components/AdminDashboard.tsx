@@ -3857,7 +3857,7 @@ export default function AdminDashboard() {
                               </td>
                               <td className="px-6 py-4 text-right flex justify-end gap-2">
                                 <button
-                                  onClick={() => setEditingPage(JSON.parse(JSON.stringify(p)))}
+                                  onClick={() => setEditingPage(JSON.parse(JSON.stringify({ ...p, metaDesc: p.metaDesc ?? p.meta_desc ?? "", metaImage: p.metaImage ?? p.meta_image ?? "" })))}
                                   className="p-1 text-neutral-600 hover:text-primary transition-colors cursor-pointer"
                                   title="Edit Page Sections"
                                 >
